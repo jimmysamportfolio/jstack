@@ -1,17 +1,17 @@
 #!/bin/bash
 # Mirror local skills into this marketplace repo, then commit and push any change.
-# The local folders stay the source of truth. Edit them, not the copies here.
+# ~/.agents/skills stays the source of truth. Edit it, not the copies here.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-DEST="$REPO/plugins/personal-skills/skills"
+DEST="$REPO/skills"
 
 # name=source folder. Add a line to publish another skill.
 SKILLS=(
   "impeccable=$HOME/.agents/skills/impeccable"
   "axi=$HOME/.agents/skills/axi"
   "find-skills=$HOME/.agents/skills/find-skills"
-  "socratic-tutor=$HOME/.claude/skills/socratic-tutor"
+  "socratic-tutor=$HOME/.agents/skills/socratic-tutor"
 )
 
 mkdir -p "$DEST"

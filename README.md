@@ -1,13 +1,25 @@
-# personal-skills
+# jimmy-agent-skills
 
-A private plugin marketplace that puts my local skills on my claude.ai account, so they work in Claude Desktop chat, claude.ai on the web and Cowork.
+My personal agent skills in the open [Agent Skills](https://agentskills.io) format: one folder per skill with a `SKILL.md`. Any tool that reads that format can use them.
 
-## How it works
+## Layout
 
-- The local skill folders stay the source of truth. `scripts/sync.sh` lists them.
-- `scripts/sync.sh` copies them into `plugins/personal-skills/skills/`, commits and pushes.
-- A launchd job (`com.jimmysam.claude-skills-sync`) runs the script every hour and at login. Logs go to `~/Library/Logs/claude-skills-sync.log`.
-- claude.ai pulls the repo through Customize > Plugins with Sync automatically on.
+- `skills/<name>/SKILL.md`: the skills.
+- `.agents/skills`: a link to `skills/`, the path Devin, Codex and other agents scan in a repo.
+- `.claude-plugin/`: manifests that let claude.ai, Claude Desktop and Cowork install the repo as a plugin marketplace.
+- `scripts/sync.sh`: copies the skills listed in it from `~/.agents/skills`, commits and pushes.
+
+## Source of truth
+
+`~/.agents/skills` on my Mac is the source. Codex, the Devin CLI and other local agents read it directly, and `~/.claude/skills` links into it for Claude Code. This repo is a mirror for tools that can't see my disk.
+
+A launchd job (`com.jimmysam.agent-skills-sync`) runs `scripts/sync.sh` every hour and at login. Logs go to `~/Library/Logs/agent-skills-sync.log`.
+
+## Using it elsewhere
+
+- **claude.ai, Claude Desktop, Cowork:** Customize > Plugins > Add marketplace > `jimmysamportfolio/jimmy-agent-skills`, install `jimmy-agent-skills`, turn on Sync automatically.
+- **Another machine, any agent:** `npx skills add jimmysamportfolio/jimmy-agent-skills -g`, which installs into Claude Code, Codex, Cursor and other agents.
+- **Devin and other cloud agents:** they pick up `.agents/skills` when they work in this repo.
 
 ## Add or remove a skill
 
@@ -15,4 +27,4 @@ Edit the `SKILLS` list in `scripts/sync.sh`, then run it.
 
 ## Claude Code
 
-Claude Code already loads these skills from `~/.claude/skills`, so the account copy (`personal-skills@synced`) is turned off there to avoid duplicates.
+Claude Code already loads these skills from `~/.claude/skills`, so the account copy is turned off there to avoid duplicates.
