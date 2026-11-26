@@ -1,0 +1,7 @@
+{
+  "name": "personal-skills",
+  "description": "Jimmy's personal skills, mirrored from ~/.agents/skills and ~/.claude/skills.",
+  "author": {
+    "name": "Jimmy Sam"
+  }
+}

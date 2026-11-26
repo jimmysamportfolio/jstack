@@ -1,0 +1,14 @@
+{
+  "name": "personal-skills",
+  "description": "Jimmy's personal skills for claude.ai, Desktop and Cowork.",
+  "owner": {
+    "name": "Jimmy Sam"
+  },
+  "plugins": [
+    {
+      "name": "personal-skills",
+      "source": "./plugins/personal-skills",
+      "description": "Jimmy's personal skills, mirrored from ~/.agents/skills and ~/.claude/skills."
+    }
+  ]
+}
