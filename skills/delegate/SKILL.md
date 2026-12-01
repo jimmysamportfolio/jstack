@@ -1,0 +1,69 @@
+---
+name: delegate
+description: How to start, brief, watch and close any other agent, from a quick read-only subagent to a child thread that edits a repo and opens a PR. Use before starting any subagent or child thread, sending a child its next step or a review comment, reading a child's report, keeping the roster, or closing out threads and worktrees.
+user-invocable: false
+---
+
+# Delegate
+
+## Pick the vehicle
+
+| Work | In T3 | Outside T3 |
+|---|---|---|
+| Quick read-only work: a search, an audit, a count, research | A native subagent | A native subagent |
+| Repo edits from an orchestrator thread (one that plans and doesn't edit) | A child thread, one per repo per PR | A subagent in its own worktree |
+| A helper that needs its own checkout from a working thread | `delegate_task` with `isolation: "worktree"` | A subagent in its own worktree |
+
+An orchestrator never edits repo code itself. If you can't start any agent, do the work yourself in sequence.
+
+## Brief
+
+The brief is all the agent knows. Local instruction files may not load in a child's worktree, so carry the project's rules in it.
+
+- First line: `Read <absolute path to the jstack SKILL.md> and follow its "Working as a delegate" section before anything else.`
+- For a T3 child thread, the next line is exactly `You're a child thread of <who>'s <feature> orchestrator (thread id <id>).` Hooks key on that wording.
+- Then: the repo, ticket and branch. "Before editing, state the working directory, the branch and the PR."
+- **The job.** The goal, what's decided, file paths with line numbers, what to build, and what done means.
+- **How to work.** The repo's own rules, how to verify end to end on real data, kill processes by PID only, never merge, push and open the PR ready.
+- **Report.** What to send back and where: PR link, head SHA, check and review state, and any question with options and a recommendation.
+
+Set the model and effort explicitly on every launch, from the user's rules.
+
+## Launch a T3 child thread
+
+Call `t3_thread_launch` with every field set: `title` (the feature name), `projectId` (from `t3_project_list`), `modelSelection` from the user's rules, `workspaceStrategy` `{type: "worktree", baseRef: "origin/main", branch, startFromOrigin: true}` (or `existing_worktree` with `worktreePath`), a `clientRequestId` you reuse on a retry, and the brief as `message`. Then `t3_thread_wait` with a 30 to 60 second timeout to confirm it is running.
+
+Children can't watch PRs. They report with `t3_thread_send` to the orchestrator's thread id and stop.
+
+## Watch: a wake for every ending
+
+Before your turn ends, every child and PR you wait on needs something that wakes you on success, failure and a stall.
+
+| Waiting on | Wake |
+|---|---|
+| A child's report | Its `t3_thread_send` wakes you. Add a stall timer: a background `sleep 5400; echo stall` registered with `t3_background_wait`. |
+| A PR's checks | A background loop on `gh pr view <n> --json statusCheckRollup` that exits when nothing is pending, with a timeout. |
+| A merge | A background loop on `state` and `isInMergeQueue` that exits on merged, closed or left-the-queue, with a timeout. |
+
+Register every background check with `t3_background_wait`. Say you're watching only once the wake is running. When it fires, act in the same turn. When a child reports, stop its stall timer.
+
+Outside T3, use the harness's background tasks or wake-ups the same way. With none, poll on a long interval.
+
+## Act on reports
+
+- Read the child's last message with `t3_thread_read` and verify its claims yourself: `gh pr view`, the diff, the data.
+- Answer its question, send the next step with `t3_thread_send`, or take it to the user with full context. Never leave a child's question sitting.
+- Send review comments back to the same child: quote each comment with its file and line and say what fix you expect.
+- To retry, message the same thread. Launch a new one only if the old one is broken, and first rename it to end in ` - dead` and archive it.
+- Merge only when the user asks.
+
+## Roster
+
+Keep a table and put it at the end of `catchup all`: thread (its link, verbatim), repo, ticket, PR (descriptive link), state (working, in review, blocked on what, merged).
+
+## Close out
+
+- When a PR merges or closes, remove its worktree if nothing is uncommitted and every commit is pushed. Otherwise ask.
+- Settle each native subagent thread once you've read its result.
+- When the feature ships, settle every thread for it, then the orchestrator.
+- To hand a child to another orchestrator, send it one message that starts `Orchestrator handover:` and names the new one as `(thread id <id>)`.

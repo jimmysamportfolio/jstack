@@ -1,30 +1,43 @@
-# jimmy-agent-skills
+# jstack
 
-My personal agent skills in the open [Agent Skills](https://agentskills.io) format: one folder per skill with a `SKILL.md`. Any tool that reads that format can use them.
+My agent skills, in the open [Agent Skills](https://agentskills.io) format: one folder per skill with a `SKILL.md`. Any model and any harness that reads that format can use them.
+
+jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). It keeps what makes pstack good: proof by running code, the smallest change, root causes, and findings verified by a run. It folds about 60 skills and playbooks into seven I type, and it names no model or harness. See [NOTICE.md](NOTICE.md).
+
+## The skills I type
+
+| Skill | When |
+|---|---|
+| `sharpen` | Before starting: restate the goal, deepen the prompt, learn the expert words. |
+| `explain` | Understanding code: how it works, why it is that way, or a plain lesson. |
+| `catchup` | Coming back: this chat, across chats, resuming an agent, a plain restatement, or everything in flight. |
+| `stress-test` | Before it ships: adversaries try to break it, and the one fact it is safe because of gets proven. |
+| `ship` | Getting it merged: open the PR, drive reviews and CI, land a verified stack. |
+| `learn` | Agents keep messing up: turn a lesson into a check, a type, a lint or a skill edit. |
+| `automate` | Something should run on its own: pick a runner, create the job, prove it once. |
+
+`jstack` loads on its own for any coding task. It restates the goal, picks a workflow, applies the principles, and calls its helper skills (`delegate`, `design-first`, `bakeoff`, `fanout`, `test-first`, `no-comments`, `plain-writing`, `measure`, `decision-log`, `typescript`, `verify-app`, `formal-verify`). Those are hidden from the slash menu.
 
 ## Layout
 
-- `skills/<name>/SKILL.md`: the skills.
-- `.agents/skills`: a link to `skills/`, the path Devin, Codex and other agents scan in a repo.
+- `skills/jstack/`: the main skill, with `principles/` and `workflows/` read only when needed.
+- `skills/<name>/`: the typed skills and helper skills.
+- `skills/impeccable`, `axi`, `find-skills`, `socratic-tutor`: mirrored from `~/.agents/skills` by `scripts/sync.sh`.
+- `.agents/skills`: a link to `skills/`, the path agents scan in a repo.
 - `.claude-plugin/`: manifests that let claude.ai, Claude Desktop and Cowork install the repo as a plugin marketplace.
-- `scripts/sync.sh`: copies the skills listed in it from `~/.agents/skills`, commits and pushes.
 
 ## Source of truth
 
-`~/.agents/skills` on my Mac is the source. Codex, the Devin CLI and other local agents read it directly, and `~/.claude/skills` links into it for Claude Code. This repo is a mirror for tools that can't see my disk.
+This repo is the source for jstack. `~/.agents/skills/<name>` links into `skills/<name>` here, and each harness reads it from there.
 
-A launchd job (`com.jimmysam.agent-skills-sync`) runs `scripts/sync.sh` every hour and at login. Logs go to `~/Library/Logs/agent-skills-sync.log`.
+The four mirrored skills keep `~/.agents/skills` as their source. A launchd job (`com.jimmysam.agent-skills-sync`) runs `scripts/sync.sh` every hour and at login. It copies only those four folders, commits only them, and runs only when the checkout is on `main`, so work on jstack is never swept in. Logs go to `~/Library/Logs/agent-skills-sync.log`. To stop mirroring a skill, remove its line from `SKILLS` and delete its folder.
+
+## Checks
+
+`scripts/check-agnostic.sh` fails when a jstack skill names a model, a reasoning level, a subagent type or a harness. Only `delegate` and `automate` may name T3 tools. Run it before every PR.
 
 ## Using it elsewhere
 
-- **claude.ai, Claude Desktop, Cowork:** Customize > Plugins > Add marketplace > `jimmysamportfolio/jimmy-agent-skills`, install `jimmy-agent-skills`, turn on Sync automatically.
-- **Another machine, any agent:** `npx skills add jimmysamportfolio/jimmy-agent-skills -g`, which installs into Claude Code, Codex, Cursor and other agents.
-- **Devin and other cloud agents:** they pick up `.agents/skills` when they work in this repo.
-
-## Add or remove a skill
-
-Edit the `SKILLS` list in `scripts/sync.sh`, then run it.
-
-## Claude Code
-
-Claude Code already loads these skills from `~/.claude/skills`, so the account copy is turned off there to avoid duplicates.
+- **claude.ai, Claude Desktop, Cowork:** Customize > Plugins > Add marketplace > `jimmysamportfolio/jstack`, install `jstack`, turn on Sync automatically.
+- **Another machine, any agent:** `npx skills add jimmysamportfolio/jstack -g`.
+- **Cloud agents:** they pick up `.agents/skills` when they work in this repo.
