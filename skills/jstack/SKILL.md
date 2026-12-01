@@ -1,6 +1,6 @@
 ---
 name: jstack
-description: The default way to do any coding task. Load it at the start of every request that reads, changes, debugs, reviews, plans or ships code, even a small one. It restates the goal, picks a workflow, applies the principles, and routes to the helper skills.
+description: Use this skill first, before reading or editing any code, on every coding task. That covers fixing a bug, adding a feature, refactoring, investigating how code works, reviewing a change, planning, or shipping a PR, and it applies even to a one-line fix. It sets the goal, the workflow, the proof bar, and which helper skills to call.
 ---
 
 # jstack
@@ -52,7 +52,7 @@ Read this file once per task. Paths below are relative to this file's folder.
 | A lesson worth keeping, or a repeated mistake | `learn` |
 | "Every morning", "when X happens, do Y" | `automate` |
 
-If a helper skill does not load in your harness, open `../<name>/SKILL.md` and follow it.
+When a row matches, load that skill by name with your skill tool and follow it, even mid-workflow. If your harness has no skill tool, open `../<name>/SKILL.md` instead.
 
 ## Subagents
 
