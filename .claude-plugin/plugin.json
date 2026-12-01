@@ -1,5 +1,5 @@
 {
-  "name": "jimmy-agent-skills",
-  "description": "Jimmy's personal agent skills.",
+  "name": "jstack",
+  "description": "Jimmy's agent skills: jstack for coding work, plus a few mirrored skills.",
   "author": { "name": "Jimmy Sam" }
 }

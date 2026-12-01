@@ -1,12 +1,12 @@
 {
-  "name": "jimmy-agent-skills",
-  "description": "Jimmy's personal agent skills for claude.ai, Desktop and Cowork.",
+  "name": "jstack",
+  "description": "Jimmy's agent skills for claude.ai, Desktop and Cowork.",
   "owner": { "name": "Jimmy Sam" },
   "plugins": [
     {
-      "name": "jimmy-agent-skills",
+      "name": "jstack",
       "source": "./",
-      "description": "Jimmy's personal agent skills."
+      "description": "jstack for coding work, plus a few mirrored skills."
     }
   ]
 }
