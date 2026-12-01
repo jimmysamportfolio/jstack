@@ -20,6 +20,8 @@ An orchestrator never edits repo code itself. If you can't start any agent, do t
 
 The brief is all the agent knows. Local instruction files may not load in a child's worktree, so carry the project's rules in it.
 
+If the user or project keeps its own orchestration rules (for example a local instructions file in the orchestrator's folder with a child-brief template), those win over this skill: use their brief template, launch settings and naming.
+
 - First line: `Read <absolute path to the jstack SKILL.md> and follow its "Working as a delegate" section before anything else.`
 - For a T3 child thread, the next line is exactly `You're a child thread of <who>'s <feature> orchestrator (thread id <id>).` Hooks key on that wording.
 - Then: the repo, ticket and branch. "Before editing, state the working directory, the branch and the PR."
@@ -31,7 +33,7 @@ Set the model and effort explicitly on every launch, from the user's rules.
 
 ## Launch a T3 child thread
 
-Call `t3_thread_launch` with every field set: `title` (the feature name), `projectId` (from `t3_project_list`), `modelSelection` from the user's rules, `workspaceStrategy` `{type: "worktree", baseRef: "origin/main", branch, startFromOrigin: true}` (or `existing_worktree` with `worktreePath`), a `clientRequestId` you reuse on a retry, and the brief as `message`. Then `t3_thread_wait` with a 30 to 60 second timeout to confirm it is running.
+Call `t3_thread_launch` with every field set: `title` (the orchestrator's exact title, then ` - `, then what this thread does in a few plain words, even for a lone child; no ticket numbers or repo names), `projectId` (from `t3_project_list`), `modelSelection` from the user's rules, `workspaceStrategy` `{type: "worktree", baseRef: "origin/main", branch, startFromOrigin: true}` (or `existing_worktree` with `worktreePath`), a `clientRequestId` you reuse on a retry, and the brief as `message`. Then `t3_thread_wait` with a 30 to 60 second timeout to confirm it is running.
 
 Children can't watch PRs. They report with `t3_thread_send` to the orchestrator's thread id and stop.
 
