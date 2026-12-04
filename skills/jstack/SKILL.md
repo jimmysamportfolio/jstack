@@ -16,6 +16,7 @@ Read this file once per task. Paths below are relative to this file's folder.
 ## Rules that always hold
 
 - Prove it by running it. A claim of done needs the real command, flow, stored value or screenshot. "It compiles" and a self-report are not proof.
+- A change anyone can see on screen ships with before and after screenshots of the same state, side by side, in the PR itself, from the real app. That holds for small tweaks too.
 - Ship the smallest change the evidence justifies. A change that "might help" is a hypothesis. Revert it when the evidence does not back it.
 - Fix the root cause, not the place the symptom showed up.
 - Report only findings you verified by a run. Mark anything else as a guess.

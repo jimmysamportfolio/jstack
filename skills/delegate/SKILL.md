@@ -44,10 +44,10 @@ Before your turn ends, every child and PR you wait on needs something that wakes
 | Waiting on | Wake |
 |---|---|
 | A child's report | Its `t3_thread_send` wakes you. Add a stall timer: a background `sleep 5400; echo stall` registered with `t3_background_wait`. |
-| A PR's checks | A background loop on `gh pr view <n> --json statusCheckRollup` that exits when nothing is pending, with a timeout. |
+| A PR's checks | A background loop on `gh pr view <n> --json statusCheckRollup,headRefOid` that exits when nothing is pending on the head you're waiting for, with a timeout. Skip the head you sent back: its old failure still shows until the child pushes, and a loop that reads it fires early. |
 | A merge | A background loop on `state` and `isInMergeQueue` that exits on merged, closed or left-the-queue, with a timeout. |
 
-Register every background check with `t3_background_wait`. Say you're watching only once the wake is running. When it fires, act in the same turn. When a child reports, stop its stall timer.
+Start each loop with the harness's background mode (`run_in_background`), never a trailing `&` in a normal call, which nothing wakes you from. Register every background check with `t3_background_wait`. Say you're watching only once the wake is running. When it fires, act in the same turn. When a child reports, stop its stall timer.
 
 Outside T3, use the harness's background tasks or wake-ups the same way. With none, poll on a long interval.
 
@@ -56,12 +56,15 @@ Outside T3, use the harness's background tasks or wake-ups the same way. With no
 - Read the child's last message with `t3_thread_read` and verify its claims yourself: `gh pr view`, the diff, the data.
 - Answer its question, send the next step with `t3_thread_send`, or take it to the user with full context. Never leave a child's question sitting.
 - Send review comments back to the same child: quote each comment with its file and line and say what fix you expect.
+- A failing check or a review finding goes straight back to the child in the same turn. Don't hold it as a question for the user, even while the user has paused other work. Only merges, production promotes, product choices and anything irreversible wait on the user.
 - To retry, message the same thread. Launch a new one only if the old one is broken, and first rename it to end in ` - dead` and archive it.
 - Merge only when the user asks.
 
 ## Roster
 
 Keep a table and put it at the end of `catchup all`: thread (its link, verbatim), repo, ticket, PR (descriptive link), state (working, in review, blocked on what, merged).
+
+A row parked on the user keeps what it waits on in its state ("waits on the user's before/after look") and goes back in front of the user in every status until answered. A parked PR that falls off the list goes stale against main.
 
 ## Close out
 
