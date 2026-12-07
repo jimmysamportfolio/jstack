@@ -4,8 +4,9 @@
 usage: devin-state <owner/repo> <pr> [--wait SECONDS]
 
 --wait polls every 30 s until Devin has finished reviewing the current head, or the
-time runs out. Exit codes: 0 approved, 1 findings to answer, 2 left for a person
-with no findings (escalated), 3 still reviewing or no review on this head, 4 error.
+time runs out. Exit codes: 0 approved or clean, 1 findings to answer, 2 left for a
+person with no findings (escalated), 3 still reviewing or no review on this head,
+4 error, 5 Devin skipped the head.
 """
 import json
 import re
@@ -19,7 +20,7 @@ query($owner: String!, $name: String!, $n: Int!) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $n) {
       state headRefOid url
-      commits(last: 1) { nodes { commit { status { contexts { context state } } } } }
+      commits(last: 1) { nodes { commit { status { contexts { context state description } } } } }
       reviews(last: 30) { nodes { author { login } state body submittedAt commit { oid } } }
       reviewThreads(first: 100) { nodes {
         id isResolved isOutdated path line
@@ -56,9 +57,16 @@ def title(body):
 def assess(pr):
     head = pr["headRefOid"]
     contexts = (((pr["commits"]["nodes"] or [{}])[0].get("commit") or {}).get("status") or {}).get("contexts") or []
-    check = next((c["state"] for c in contexts if c["context"] == "Devin Review"), "NONE")
+    status = next((c for c in contexts if c["context"] == "Devin Review"), {})
+    check = status.get("state", "NONE")
+    skipped = bool(re.search(r"skipped|credits", status.get("description") or "", re.I))
     on_head = [r for r in pr["reviews"]["nodes"]
                if (r["author"] or {}).get("login") == DEVIN and (r["commit"] or {}).get("oid") == head]
+    # Autoapprover's approvals and escalations are verdicts, not reviews: it can approve
+    # a head whose review is still running.
+    reviews = [r for r in on_head if r["state"] == "COMMENTED"
+               and not re.search(r"autoapprover", r["body"], re.I)]
+    reviewed = check not in ("PENDING", "NONE") and (reviews or check == "SUCCESS") and not skipped
     approved = any(r["state"] == "APPROVED" for r in on_head)
     bodies = "\n".join(r["body"] for r in on_head)
     escalated = "devin-autoapprover-escalation" in bodies or "*Risk:*" in bodies
@@ -69,24 +77,28 @@ def assess(pr):
             continue
         comments = t["comments"]["nodes"]
         first = comments[0] if comments else {"author": None, "body": ""}
+        author = (first["author"] or {}).get("login", "?")
         last_author = ((comments[-1] if comments else {}).get("author") or {}).get("login", "")
         open_threads.append({
             "id": t["id"],
             "where": f'{t["path"]}:{t["line"] if t["line"] is not None else "outdated"}',
-            "by": (first["author"] or {}).get("login", "?"),
+            "by": author,
+            "severe": author == DEVIN and bool(re.search(r"-->\s*(\U0001F534|\U0001F7E5)", first["body"])),
             "replied": last_author not in (DEVIN, "") and len(comments) > 1,
             "title": title(first["body"]),
         })
-    if approved:
-        verdict = "approved"
-    elif not on_head or check == "PENDING":
+    if skipped:
+        verdict = "skipped"
+    elif not reviewed:
         verdict = "reviewing"
+    elif approved and not any(t["severe"] for t in open_threads):
+        verdict = "approved"
     elif open_threads:
         verdict = "findings"
     elif escalated:
         verdict = "escalated"
     else:
-        verdict = "findings" if "open finding" in bodies else "reviewing"
+        verdict = "clean"
     return head, check, verdict, (risk.group(1).strip() if risk else ""), open_threads
 
 
@@ -96,17 +108,20 @@ def report(repo, n, pr):
     print(f"devin: check={check.lower()} verdict={verdict}")
     if risk:
         print(f"risk: {risk}")
-    print(f"open_threads[{len(threads)}]{{id,where,by,replied,title}}:")
+    print(f"open_threads[{len(threads)}]{{id,where,by,severe,replied,title}}:")
     for t in threads:
-        print(f"  {t['id']},{t['where']},{t['by']},{'yes' if t['replied'] else 'no'},{t['title']}")
+        print(f"  {t['id']},{t['where']},{t['by']},{'yes' if t['severe'] else 'no'},"
+              f"{'yes' if t['replied'] else 'no'},{t['title']}")
     nxt = {
         "approved": "done: answer any other open threads, then report merge-ready",
         "findings": "triage each open thread, fix or answer with evidence, resolve, push, then run again with --wait",
         "escalated": "stop: Devin wants a person for the risk above; no code change will flip it",
-        "reviewing": "run again with --wait 900",
+        "clean": "done: no open findings on a reviewed head; a required approval still needs a person",
+        "skipped": "stop: Devin skipped this head (credits or settings); no reviewer ran",
+        "reviewing": "run again with --wait; if no review is running on this head, comment /devin review",
     }[verdict]
     print(f"next: {nxt}")
-    return {"approved": 0, "findings": 1, "escalated": 2, "reviewing": 3}[verdict]
+    return {"approved": 0, "clean": 0, "findings": 1, "escalated": 2, "reviewing": 3, "skipped": 5}[verdict]
 
 
 def main(argv):

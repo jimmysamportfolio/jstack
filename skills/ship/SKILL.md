@@ -11,7 +11,7 @@ Use `gh` by default. Run every command with `-R <owner>/<repo>` when you are out
 
 ## Cedar repos
 
-When the repo's owner is `getCedar`, open the PR here, then hand drive and land to the team's `land-it` skill so the review loop stays current with the team. Tell it to stop before merging unless the user said to merge. If `land-it` is not installed, use drive below.
+When the repo's GitHub owner is `Cedar-AI-Agent`, open the PR here, then hand drive and land to the team's `land-it` skill so the review loop stays current with the team. Tell it to stop before merging unless the user said to merge. If `land-it` is not installed, use drive below.
 
 ## open
 
