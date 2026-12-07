@@ -2,7 +2,7 @@
 
 My agent skills, in the open [Agent Skills](https://agentskills.io) format: one folder per skill with a `SKILL.md`. Any model and any harness that reads that format can use them.
 
-jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). It keeps what makes pstack good: proof by running code, the smallest change, root causes, and findings verified by a run. It folds about 60 skills and playbooks into seven I type, and it names no model or harness. See [NOTICE.md](NOTICE.md).
+jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). It keeps what makes pstack good: proof by running code, the smallest change, root causes, and findings verified by a run. It folds about 60 skills and playbooks into eight I type, and it names no model or harness. See [NOTICE.md](NOTICE.md).
 
 ## The skills I type
 
@@ -13,6 +13,7 @@ jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pst
 | `catchup` | Coming back: this chat, across chats, resuming an agent, a plain restatement, or everything in flight. |
 | `stress-test` | Before it ships: adversaries try to break it, and the one fact it is safe because of gets proven. |
 | `ship` | Getting it merged: open the PR, drive reviews and CI, land a verified stack. |
+| `devin-loop` | Fix and answer Devin Review's findings in a loop until Devin approves or holds the PR for a person. |
 | `learn` | Agents keep messing up: turn a lesson into a check, a type, a lint or a skill edit. |
 | `automate` | Something should run on its own: pick a runner, create the job, prove it once. |
 
