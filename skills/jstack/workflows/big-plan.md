@@ -23,6 +23,6 @@ Hand back the plan path and stop. Execution starts on the user's go.
 
 ## Run mode
 
-Add the designed steps to your task list. Each step is an experiment: state the hypothesis, make the smallest change, check against the predicate on the real artifact, keep or revert. Pair delegated work with a reviewer. If a worker games a check, reset and tighten the brief. If the check itself is wrong, fix it in its own change. Log each step with `decision-log` as it lands. At the end, check the whole against the predicate on the real product and turn any repeated correction into a check (`learn`).
+Add the designed steps to your checklist. Each step is an experiment: state the hypothesis, make the smallest change, check against the predicate on the real artifact, keep or revert. Pair delegated work with a reviewer. If a worker games a check, reset and tighten the brief. If the check itself is wrong, fix it in its own change. Log each step with `decision-log` as it lands. At the end, check the whole against the predicate on the real product and turn any repeated correction into a check (`learn`).
 
 **Reply:** the plan path or the run's result, the rigor level and why, the log path, what is verified, what is open.

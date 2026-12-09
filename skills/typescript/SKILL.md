@@ -1,7 +1,6 @@
 ---
 name: typescript
 description: TypeScript rules for reading or editing any .ts or .tsx file. Discriminated unions, branded types, no as casts, parsing at boundaries, exhaustive switches.
-paths: ["**/*.ts", "**/*.tsx"]
 user-invocable: false
 ---
 
