@@ -5,7 +5,7 @@ description: Use this skill first, before reading or editing any code, on every 
 
 # jstack
 
-Read this file once per task. Paths below are relative to this file's folder.
+Load this skill once per task. Paths below are relative to this file's folder.
 
 ## Start every task
 
@@ -72,8 +72,7 @@ When another agent started you, these hold even where your kickoff does not repe
 - Your kickoff sets the bar, together with your workflow's steps and the helper skills they name. Add no other gate or review round. With no bar stated, the change must be no worse than its base and pass its own tests.
 - Block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
 - Never stop to ask a person a question. Make any choice you can undo, then say what you chose and why. Stop only for the irreversible actions under Autonomy.
-- Open the PR with `ship`'s open step, then report. Drive reviews and CI only when your kickoff says to.
-- Open every PR ready for review, never as a draft. Title by the project's rule when it has one, else `type(scope): subject`. Body under 40 lines with these headings in order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast radius`, `Verification`.
+- Open the PR with `ship`'s open mode, then report. Drive reviews and CI only when your kickoff says to.
 
 ## Writing the reply
 
