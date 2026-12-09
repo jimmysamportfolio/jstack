@@ -22,7 +22,7 @@ The brief is all the agent knows. Local instruction files may not load in a chil
 
 If the user or project keeps its own orchestration rules (for example a local instructions file in the orchestrator's folder with a child-brief template), those win over this skill: use their brief template, launch settings and naming.
 
-- First line: `Read <absolute path to the jstack SKILL.md> and follow its "Working as a delegate" section before anything else.`
+- First line: `Load the jstack skill with your skill tool and follow its "Working as a delegate" section before anything else. Without a skill tool, read <absolute path to the jstack SKILL.md>.`
 - For a T3 child thread, the next line is exactly `You're a child thread of <who>'s <feature> orchestrator (thread id <id>).` Hooks key on that wording.
 - Then: the repo, ticket and branch. "Before editing, state the working directory, the branch and the PR."
 - **The job.** The goal, what's decided, file paths with line numbers, what to build, and what done means.
@@ -47,7 +47,7 @@ Before your turn ends, every child and PR you wait on needs something that wakes
 | A PR's checks | A background loop on `gh pr view <n> --json statusCheckRollup,headRefOid` that exits when nothing is pending on the head you're waiting for, with a timeout. Skip the head you sent back: its old failure still shows until the child pushes, and a loop that reads it fires early. |
 | A merge | A background loop on `state` and `isInMergeQueue` that exits on merged, closed or left-the-queue, with a timeout. |
 
-Start each loop with the harness's background mode (`run_in_background`), never a trailing `&` in a normal call, which nothing wakes you from. Register every background check with `t3_background_wait`. Say you're watching only once the wake is running. When it fires, act in the same turn. When a child reports, stop its stall timer.
+Start each loop with the harness's own background mode, never a trailing `&` in a normal call, which nothing wakes you from. Register every background check with `t3_background_wait`. Say you're watching only once the wake is running. When it fires, act in the same turn. When a child reports, stop its stall timer.
 
 Outside T3, use the harness's background tasks or wake-ups the same way. With none, poll on a long interval.
 

@@ -9,9 +9,10 @@ Read this file once per task. Paths below are relative to this file's folder.
 
 ## Start every task
 
-1. Restate the goal and the smallest change that meets it, in two lines. Then proceed. Open every subagent brief, PR `## Why` and final report with the goal.
-2. Pick the workflow from the index below and copy its steps into your task list. Large, cross-cutting or unattended work, or a task no workflow fits, uses `workflows/big-plan.md`.
-3. Read the principle file for each principle you apply. In the reply, name each principle that changed a decision and the choice it changed.
+1. Pick the workflow from the index below. Large, cross-cutting or unattended work, or a task no workflow fits, uses `workflows/big-plan.md`.
+2. Open your first message with the goal and the smallest change that meets it, in two lines, then the workflow you picked and its steps as a checklist. If your harness can track tasks, track the steps there too. Then proceed. Open every subagent brief, PR `## Why` and final report with the goal.
+3. When a workflow step names a helper skill, load it at that step. The steps are the bar, not suggestions.
+4. Read the principle file for each principle you apply.
 
 ## Rules that always hold
 
@@ -53,7 +54,7 @@ Read this file once per task. Paths below are relative to this file's folder.
 | A lesson worth keeping, or a repeated mistake | `learn` |
 | "Every morning", "when X happens, do Y" | `automate` |
 
-When a row matches, load that skill by name with your skill tool and follow it, even mid-workflow. If your harness has no skill tool, open `../<name>/SKILL.md` instead.
+When a row matches, load that skill by name with your skill tool and follow it, even mid-workflow. Load skills, this one included, with the skill tool rather than by reading their files: a harness keeps loaded skills through context compaction and drops old file reads. If your harness has no skill tool, open `../<name>/SKILL.md` instead.
 
 ## Subagents
 
@@ -62,16 +63,17 @@ When a row matches, load that skill by name with your skill tool and follow it, 
 - Start fresh subagents by default. Give a fix round or follow-up to a new subagent with the original brief, every later directive, and the last report. Reuse one only when it holds state that is costly to move, such as uncommitted changes or a running process.
 - Point at files instead of pasting them. Give each writer its own worktree or output path.
 - You own every subagent's work. Review its diff and write your own summary.
-- The first line of every kickoff is `Read <absolute path to this file> and follow its "Working as a delegate" section before anything else.`
+- The first line of every kickoff is `Load the jstack skill with your skill tool and follow its "Working as a delegate" section before anything else. Without a skill tool, read <absolute path to this file>.`
 
 ## Working as a delegate
 
 When another agent started you, these hold even where your kickoff does not repeat them. The kickoff overrides one only when it says so in so many words.
 
-- The bar in your kickoff is the whole bar. Add no extra gate or review round. With no bar stated, the change must be no worse than its base and pass its own tests.
+- Your kickoff sets the bar, together with your workflow's steps and the helper skills they name. Add no other gate or review round. With no bar stated, the change must be no worse than its base and pass its own tests.
 - Block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
 - Never stop to ask a person a question. Make any choice you can undo, then say what you chose and why. Stop only for the irreversible actions under Autonomy.
-- Open every PR ready for review, never as a draft. Title `type(scope): subject`. Body under 40 lines with these headings in order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast radius`, `Verification`.
+- Open the PR with `ship`'s open step, then report. Drive reviews and CI only when your kickoff says to.
+- Open every PR ready for review, never as a draft. Title by the project's rule when it has one, else `type(scope): subject`. Body under 40 lines with these headings in order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast radius`, `Verification`.
 
 ## Writing the reply
 
