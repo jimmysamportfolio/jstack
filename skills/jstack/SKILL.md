@@ -63,7 +63,7 @@ When a row matches, load that skill by name with your skill tool and follow it, 
 - Start fresh subagents by default. Give a fix round or follow-up to a new subagent with the original brief, every later directive, and the last report. Reuse one only when it holds state that is costly to move, such as uncommitted changes or a running process.
 - Point at files instead of pasting them. Give each writer its own worktree or output path.
 - You own every subagent's work. Review its diff and write your own summary.
-- The first line of every kickoff is `Load the jstack skill with your skill tool and follow its "Working as a delegate" section before anything else. Without a skill tool, read <absolute path to this file>.`
+- The first line of every kickoff is `Load the jstack skill with your skill tool and follow its "Working as a delegate" section before anything else. If you have no skill tool or it cannot load jstack, read <absolute path to this file>.`
 
 ## Working as a delegate
 
@@ -72,7 +72,7 @@ When another agent started you, these hold even where your kickoff does not repe
 - Your kickoff sets the bar, together with your workflow's steps and the helper skills they name. Add no other gate or review round. With no bar stated, the change must be no worse than its base and pass its own tests.
 - Block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
 - Never stop to ask a person a question. Make any choice you can undo, then say what you chose and why. Stop only for the irreversible actions under Autonomy.
-- Open the PR with `ship`'s open mode, then report. Drive reviews and CI only when your kickoff says to.
+- When your job ends in a PR, open it with `ship`'s open mode, then report. Drive reviews and CI only when your kickoff says to. A reviewer or other helper that only returns findings opens no PR and starts no reviewer.
 
 ## Writing the reply
 

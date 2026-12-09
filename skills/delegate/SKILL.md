@@ -22,7 +22,7 @@ The brief is all the agent knows. Local instruction files may not load in a chil
 
 If the user or project keeps its own orchestration rules (for example a local instructions file in the orchestrator's folder with a child-brief template), those win over this skill: use their brief template, launch settings and naming.
 
-- First line: `Load the jstack skill with your skill tool and follow its "Working as a delegate" section before anything else. Without a skill tool, read <absolute path to the jstack SKILL.md>.`
+- First line: `Load the jstack skill with your skill tool and follow its "Working as a delegate" section before anything else. If you have no skill tool or it cannot load jstack, read <absolute path to the jstack SKILL.md>.`
 - For a T3 child thread, the next line is exactly `You're a child thread of <who>'s <feature> orchestrator (thread id <id>).` Hooks key on that wording.
 - Then: the repo, ticket and branch. "Before editing, state the working directory, the branch and the PR."
 - **The job.** The goal, what's decided, file paths with line numbers, what to build, and what done means.
