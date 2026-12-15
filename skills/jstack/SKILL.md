@@ -49,7 +49,7 @@ Load this skill once per task. Paths below are relative to this file's folder.
 | Proving a state machine, race or invariant | `formal-verify` |
 | "How does X work", "why is X like this" | `explain` |
 | Review a change, "what could this break" | `stress-test` |
-| Open, drive or land a PR | `ship` |
+| Open, drive or merge a PR (`careful` mode for risky ones) | `ship` |
 | Catch the user up, or resume someone's work | `catchup` |
 | A lesson worth keeping, or a repeated mistake | `learn` |
 | "Every morning", "when X happens, do Y" | `automate` |
@@ -101,7 +101,7 @@ Open `workflows/<name>.md`.
 | A multi-PR plan, or work no workflow fits | `big-plan` |
 | Free disk: worktrees, simulators, caches | `cleanup` |
 
-Shipping, babysitting and landing PRs live in `ship`. Resuming another agent's work lives in `catchup`.
+Shipping, babysitting and merging PRs live in `ship`. Resuming another agent's work lives in `catchup`.
 
 ## Principles
 
