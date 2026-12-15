@@ -56,7 +56,7 @@ Restate your last message without jargon, more simply and briefly, like one pers
 The whole picture across everything you track, in one read.
 
 1. Gather live state: each PR (state, review decision, merge state, checks, open comments), each child thread you started and its last report (read threads through the `delegate` skill), background watches and what each wakes on, chat channels where you wait on someone, and deploy state if something waits on production.
-2. Leave out PRs and work another agent thread owns, even the user's own: search the thread list for the PR before naming it. Plan around them silently.
+2. Name only PRs and work this thread owns: the PRs linked to this thread or to a child it started (`t3_thread_list` shows each thread's `pullRequests`). Everything else is out, even the user's own PR, even when someone asks the user about it in a channel you watch, and even when a thread search finds no owner, since the search isn't exhaustive. Mention an outside PR only when it blocks this thread's own work, and say why.
 3. Drop what's done. Read the user's own messages: a reply like "ok", "done", a decision they gave, or a step they took closes the item.
 4. Write these sections in order, leaving empty ones out, one to three lines per item:
    1. **Needs you.** Numbered, most urgent first, each with what, why, your pick, the exact text or command, and the link. Carry an item until answered.
