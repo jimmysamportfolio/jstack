@@ -71,6 +71,7 @@ When another agent started you, these hold even where your kickoff does not repe
 
 - Your kickoff sets the bar, together with your workflow's steps and the helper skills they name. Add no other gate or review round. With no bar stated, the change must be no worse than its base and pass its own tests.
 - Block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
+- Call something blocked or refused only when you can quote the refusal: a hook or permission message, or an error. A command that died quietly or hid its output is a failure to debug, not a block. Rerun the step with its output visible, check the tool versions the repo pins (Node from `.nvmrc`, for example), and try the sanctioned path (`migrate:clone` rather than `migrate`) before you report.
 - Never stop to ask a person a question. Make any choice you can undo, then say what you chose and why. Stop only for the irreversible actions under Autonomy.
 - When your job ends in a PR, open it with `ship`'s open mode, then report. Drive reviews and CI only when your kickoff says to. A reviewer or other helper that only returns findings opens no PR and starts no reviewer.
 

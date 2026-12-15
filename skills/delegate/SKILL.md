@@ -54,6 +54,7 @@ Outside T3, use the harness's background tasks or wake-ups the same way. With no
 ## Act on reports
 
 - Read the child's last message with `t3_thread_read` and verify its claims yourself: `gh pr view`, the diff, the data.
+- A child's "blocked", "refused" or "can't" is a claim like any other. Find the refusal it quotes, or reproduce the step yourself, before you pass it to the user. With no quoted refusal, send it back to debug.
 - Answer its question, send the next step with `t3_thread_send`, or take it to the user with full context. Never leave a child's question sitting.
 - Send review comments back to the same child: quote each comment with its file and line and say what fix you expect.
 - A failing check or a review finding goes straight back to the child in the same turn. Don't hold it as a question for the user, even while the user has paused other work. Only merges, production promotes, product choices and anything irreversible wait on the user.
