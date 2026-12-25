@@ -4,7 +4,7 @@
 set -euo pipefail
 
 SKILLS="${1:-$(cd "$(dirname "$0")/.." && pwd)/skills}"
-MIRRORED=" impeccable axi find-skills socratic-tutor "
+MIRRORED=" impeccable find-skills socratic-tutor "
 T3_ALLOWED=" delegate automate "
 
 BANNED='\b(claude|opus|sonnet|haiku|fable|gemini|grok|llama|mistral|deepseek|kimi|xhigh|subagent_type|generalpurpose|poteto|pstack|comment-sicko|cursor|cursor-team-kit|bugbot|todolist|todo_write|askquestion|run_in_background|codex|copilot|windsurf|agent-transcripts)\b|\bgpt-?[0-9o]|\breasoning (level|effort|budget)|\btask tool\b|/loop\b|\bagents window\b|\bcustom mode\b'

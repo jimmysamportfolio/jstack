@@ -8,7 +8,6 @@ DEST="$REPO/skills"
 
 SKILLS=(
   "impeccable=$HOME/.agents/skills/impeccable"
-  "axi=$HOME/.agents/skills/axi"
   "find-skills=$HOME/.agents/skills/find-skills"
   "socratic-tutor=$HOME/.agents/skills/socratic-tutor"
 )
