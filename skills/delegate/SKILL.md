@@ -46,8 +46,10 @@ Before your turn ends, every child and PR you wait on needs something that wakes
 | Waiting on | Wake |
 |---|---|
 | A child's report | Its `t3_thread_send` wakes you. Add a stall timer: a background `sleep 5400; echo stall` registered with `t3_background_wait`. |
-| A PR's checks | A background loop on `gh pr view <n> --json statusCheckRollup,headRefOid` that exits when nothing is pending on the head you're waiting for, with a timeout. Skip the head you sent back: its old failure still shows until the child pushes, and a loop that reads it fires early. |
-| A merge | A background loop on `state` and `isInMergeQueue` that exits on merged, closed or left-the-queue, with a timeout. |
+| A PR's checks | In T3: `watch_pull_request` on the PR with `until: "checks"`. T3 doesn't wake you for checks that had already finished, so if the call returns a `checksState` other than pending, act on it now, unless it's the failure you already sent back and the child hasn't pushed a new head yet. Add a stall timer, as for a child, since a check that hangs wakes nothing. Then end your turn. T3 polls every 2 minutes, wakes you on failed checks, passed required checks, new comments or reviews, conflicts and merge-queue drops, and keeps you Working meanwhile. Call it once per PR: the watch stays on across wakes. It stops after 10 comment-only wakes in a row, so watch again if review comments keep coming. Outside T3: a background loop on `gh pr view <n> --json statusCheckRollup,headRefOid` that exits when nothing is pending on the head you're waiting for, with a timeout; skip the head you sent back, whose old failure still shows until the child pushes. |
+| A merge | A background loop on `state` and `isInMergeQueue` that exits on merged, closed or left-the-queue, with a timeout. Keep it in T3 too: a merge started from the CLI may not wake the PR watch. |
+
+No timed progress updates: the sidebar shows what's working, and the user asks when they want a write-up.
 
 Start each loop with the harness's own background mode, never a trailing `&` in a normal call, which nothing wakes you from. Register every background check with `t3_background_wait`. Say you're watching only once the wake is running. When it fires, act in the same turn. When a child reports, stop its stall timer.
 
