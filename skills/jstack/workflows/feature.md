@@ -10,7 +10,7 @@ You own the design. Delegate the typing, stay in the lead.
    - Shared state: split the target by default (`separate-shared-state`).
    - Smallest safe split: if one worker is best, say why.
 4. Hand the code to a subagent with file paths, the named data shape, and success criteria. Port improvements to shared code to every consumer and verify each.
-5. Verify on the surface the user sees (`prove-it-works`). Inconclusive or wrong-surface checks are not a pass. Break the behavior once and confirm each new test fails (`test-behavior`).
+5. Verify on the surface the user sees (`prove-it-works`). Inconclusive or wrong-surface checks are not a pass. For each new test, break the behavior it covers and confirm it fails (`test-behavior`).
 6. Rebase into small ordered commits (`small-checked-steps`).
 7. If the design is contested, run `stress-test` before shipping.
 8. Open the PR with `ship`.

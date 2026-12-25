@@ -86,7 +86,7 @@ These are rules to apply, not skills to load. Before each kind of work below, re
 | Editing `.ts` or `.tsx` | `typescript` |
 | The repo has no scripted way to drive the real app, or its map is stale | `verify-app` |
 | "How does X work", "why is X like this" | `explain` |
-| Review a change, "what could this break", or prove a race, retry or invariant can't go wrong | `stress-test` |
+| Review a change, "what could this break", or prove a state machine, race, retry or invariant can't go wrong | `stress-test` |
 | Open, drive or merge a PR (`careful` mode for risky ones) | `ship` |
 | Catch the user up, or resume someone's work | `catchup` |
 | A lesson worth keeping, or a repeated mistake | `learn` |
