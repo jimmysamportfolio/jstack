@@ -1,0 +1,1 @@
+Make the compiler reject bad states and unhandled variants. Give two same-typed arguments with different meanings their own types. Parse JSON, config, env vars and database rows into the typed model where they enter. Derive types from the schema that owns the shape.

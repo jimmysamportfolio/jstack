@@ -14,6 +14,8 @@ user-invocable: false
 | Repo edits from an orchestrator thread (one that plans and doesn't edit) | A child thread, one per repo per PR | A subagent in its own worktree |
 | A helper that needs its own checkout from a working thread | `delegate_task` with `isolation: "worktree"` | A subagent in its own worktree |
 
+For several workers at once (slices of an audit, a race, independent checks), follow `references/fanout.md`: one brief shape, every slice gets a result, one report.
+
 An orchestrator never edits repo code itself. If you can't start any agent, do the work yourself in sequence.
 
 ## Brief

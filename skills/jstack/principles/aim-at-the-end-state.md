@@ -1,0 +1,1 @@
+In a planned rewrite or migration, build toward the target. Don't write compatibility code to keep each middle step smooth. Planned, scoped, reversible breakage in the middle is fine. Say where it is allowed, keep strong checks on what you touch, and run the full checks at the end.

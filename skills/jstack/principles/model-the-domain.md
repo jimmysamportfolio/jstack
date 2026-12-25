@@ -1,0 +1,1 @@
+When you are about to add one more branch to an if/else chain, a second boolean that must match the first, or a shape check that other files repeat, stop. Use a state machine, a discriminated union, a lookup map, a reducer or an index instead. Leave code alone when it is clear, local and unlikely to grow, and drop any abstraction that removes no branch and no invalid state.

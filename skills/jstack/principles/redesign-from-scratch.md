@@ -1,0 +1,1 @@
+When a new requirement would need a workaround, a special case or a second owner for the same state, don't bolt it on. Read every affected file, ask what you would build if the requirement had been there from day one, then get there in small steps. Carry it through types, docs and examples.

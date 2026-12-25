@@ -1,0 +1,1 @@
+When the easy build and the user's experience conflict, pick the experience. The user is whoever consumes the work, including the next engineer. Every feature and control must earn its place. Get alignment, spacing, transitions, feedback and error states right.

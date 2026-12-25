@@ -10,3 +10,10 @@ You own the decision, not the code. The prototype is thrown away. Speed beats po
 6. Present the variants, the evidence, tradeoffs and a recommendation. Hand the chosen direction to `feature`.
 
 **Reply:** variants, evidence, tradeoffs, recommendation, scratch path. Say plainly that it is throwaway.
+
+## Principles for this work
+
+<!-- principles: try-several-designs experience-first -->
+- `try-several-designs`: When the codebase has no precedent, or the choice depends on feel, build two or three throwaways and compare them side by side before you commit. Use `workflows/prototype.md`, or `design-first`'s bakeoff for code.
+- `experience-first`: When the easy build and the user's experience conflict, pick the experience. The user is whoever consumes the work, including the next engineer. Every feature and control must earn its place. Get alignment, spacing, transitions, feedback and error states right.
+<!-- /principles -->

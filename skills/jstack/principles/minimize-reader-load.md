@@ -1,0 +1,1 @@
+A new reader must find where X comes from and what can change it in 30 seconds. Inline wrappers with one caller and layers that only forward. Prefer return values to mutation and locals to shared state. Derive a value instead of keeping two copies in sync. State an invariant once, at the boundary.

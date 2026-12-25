@@ -11,3 +11,13 @@ You own the fix. Every shipped line traces to runtime evidence. A change that "m
 7. Open the PR with `ship`.
 
 **Reply:** what was broken, the root cause, the fix, how you verified it. Paste the failing-then-passing output verbatim.
+
+## Principles for this work
+
+<!-- principles: fix-root-causes attack-the-premise smallest-change small-checked-steps idempotent-operations -->
+- `fix-root-causes`: Reproduce it, then ask why until the answer is a wrong decision in the code. Fix it there, not where it surfaced. Ask whether the state that triggered it is legitimate, such as a valid empty list. If it is, handle it where the code broke. If it should never exist, find what made it: a guard, retry, clamp or swallowed error there hides the bug. Fix every place with the same fault. If finding it took a deep dig, propose the cheap signal that would have shown it.
+- `attack-the-premise`: When two fixes built on the same idea fail the same check, stop fixing. Write down the one sentence both assumed, and run something that would come out differently if it were false. Look at what the failures have in common. If one part always lands on the losing side, change what puts it there instead of adding a cleanup step.
+- `smallest-change`: Make the smallest change that meets the goal. Prefer deleting. Make each decision in one place and pass the result down as a plain value. A change that "might help" is a hypothesis, so revert it when the evidence doesn't back it.
+- `small-checked-steps`: Work in units that each end in a check, and don't start the next until this one is green, even when a tool made the edit. Make each commit stand on its own, and order them so they prove the work: the failing test then the fix, the removal then the reshape, the baseline then the change.
+- `idempotent-operations`: For a command, job, retry or loop, ask what happens if it runs twice, or if the last run crashed at any point. Read the current state and apply only the difference. Write to a temp path and rename. Make a leftover lock or claim recognizably stale.
+<!-- /principles -->

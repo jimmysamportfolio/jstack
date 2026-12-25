@@ -1,0 +1,1 @@
+When a new internal API replaces an old one, move every caller and delete the old one in the same wave. Point the tests at the new contract and delete tests that only protect the old code. Skip this when an outside user depends on the old API or the project can't take a coordinated breaking change.

@@ -1,14 +1,8 @@
----
-name: decision-log
-description: Keep a reviewable decision trail for long or unattended work, one TSV row per decision with what, why, evidence and result, audited against the transcript before handback. Use for autonomous runs, multi-phase work, hillclimbs, or anything a person reviews after stepping away.
-user-invocable: false
----
-
 # Decision log
 
 One TSV file, one row per decision. Columns: `ts`, `phase`, `decision`, `why`, `evidence`, `result`. Cells stay on one line. Evidence is a pointer (a commit, PR, `file:line`, artifact path), never a paragraph. Result is the outcome: `tests green`, `reverted`, `pixel-diff 0`, `INCONCLUSIVE`, `open`.
 
-Append rows with `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps the time, writes the header on first use, flattens tabs and newlines, and defuses cells a spreadsheet would read as formulas.
+Append rows with `../scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps the time, writes the header on first use, flattens tabs and newlines, and defuses cells a spreadsheet would read as formulas.
 
 Write each row the way you'd tell a teammate, in plain words. Log forks chosen, units finished with their check result, pivots and reverts with their trigger, blockers and fixed gates. One row per iteration in a loop. Skip the trivial.
 

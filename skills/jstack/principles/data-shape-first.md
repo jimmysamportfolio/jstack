@@ -1,0 +1,1 @@
+Name the data shape before the logic. Define the core types, list every way the data gets read and written, and pick the structure that fits the common path. Do shared groundwork (types, tests, CI) first, right after dead code goes.

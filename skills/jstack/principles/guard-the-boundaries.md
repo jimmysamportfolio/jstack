@@ -1,0 +1,1 @@
+Validate, narrow types and handle errors only where data crosses a system boundary, in or out: CLI args, config, external APIs, the network, the database. Inside, trust the types and add no second null check. Keep business logic in pure functions behind a thin shell, and keep transport and framework types out of the public API.

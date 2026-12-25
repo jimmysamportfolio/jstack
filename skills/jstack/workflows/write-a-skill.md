@@ -12,3 +12,10 @@ You own the skill's voice.
 A workflow you keep repeating that no skill covers is a candidate for a new skill. Say so.
 
 **Reply:** what the skill does, the key choices, how you checked it.
+
+## Principles for this work
+
+<!-- principles: subtract-before-you-add enforce-lessons -->
+- `subtract-before-you-add`: Remove dead weight first, then build on the simpler base, behind the same or a smaller public surface. Add no check, option or parser for a case nobody has seen. Delete an emptied file instead of leaving a stub. Cut redundant instructions from prompts too.
+- `enforce-lessons`: Writing the same instruction a second time? Replace it with something that fails when broken: a type, a lint, a runtime check or a script. If it needs judgment, make it prominent and add an example of the failure. `learn` runs this end to end.
+<!-- /principles -->

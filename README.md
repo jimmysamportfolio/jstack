@@ -17,11 +17,11 @@ jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pst
 | `learn` | Agents keep messing up: turn a lesson into a check, a type, a lint or a skill edit. |
 | `automate` | Something should run on its own: pick a runner, create the job, prove it once. |
 
-`jstack` loads on its own for any coding task. It restates the goal, picks a workflow, applies the principles, and calls its helper skills (`delegate`, `design-first`, `bakeoff`, `fanout`, `test-first`, `no-comments`, `plain-writing`, `measure`, `decision-log`, `typescript`, `verify-app`). Those are hidden from the slash menu.
+`jstack` loads on its own for any coding task. It restates the goal, picks a workflow, applies the principles, and calls its helper skills (`delegate`, `design-first`, `test-first`, `no-comments`, `plain-writing`, `measure`, `typescript`, `verify-app`). Those are hidden from the slash menu.
 
 ## Layout
 
-- `skills/jstack/`: the main skill. The principles are in `SKILL.md`, so they are always loaded. `workflows/` files are read one per task.
+- `skills/jstack/`: the main skill. An agent opens one `workflows/` file per task, and that file carries the principles for its kind of work. `principles/` holds the one source copy of each. Edit it there, then run `scripts/build-principles`.
 - `skills/<name>/`: the typed skills and helper skills.
 - `skills/impeccable`, `find-skills`, `socratic-tutor`: mirrored from `~/.agents/skills` by `scripts/sync.sh`.
 - `.agents/skills`: a link to `skills/`, the path agents scan in a repo.
@@ -37,7 +37,7 @@ The three mirrored skills keep `~/.agents/skills` as their source. A launchd job
 
 `scripts/check-agnostic.sh` fails when a jstack skill names a model, a reasoning level, a subagent type or a harness. Only `delegate` and `automate` may name T3 tools.
 
-`scripts/check-principles.sh` fails when a principle in `skills/jstack/SKILL.md` is named by no workflow or helper skill, or when that file outgrows the 5,000 tokens some harnesses keep of a skill after compaction.
+`scripts/build-principles --check` fails when a workflow's copy of a principle is stale, or when a principle has no workflow or moment.
 
 Run both before every PR.
 

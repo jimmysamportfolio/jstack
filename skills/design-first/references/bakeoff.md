@@ -1,9 +1,3 @@
----
-name: bakeoff
-description: Several candidates attempt the same task, you pick a base and graft the best parts of the rest into it. Use for a contested design, when several valid shapes exist, when one attempt would lock in the wrong shape, or for "second opinion", "arena" or "bake off".
-user-invocable: false
----
-
 # Bakeoff
 
 Put one task-list item per phase before starting anything.
