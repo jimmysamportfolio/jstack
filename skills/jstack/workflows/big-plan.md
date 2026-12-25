@@ -13,7 +13,9 @@ For large, cross-cutting or unattended work, a multi-PR change, or anything no o
 - Split into small units that land on their own. Riskiest unknown first. Scaffold and checks before features.
 - Build the check before the work, with a baseline from before the change, so each result reads "old value, new value".
 - One-way design decisions get `design-first` or `bakeoff`. Mechanical work with a settled shape does not.
-- Fan out only across real seams, each worker in its own worktree.
+- Fan out only across real seams, each worker in its own worktree (`separate-shared-state`). Script what a script can do before you fan out (`build-the-tool`).
+- Design rewrites and migrations toward the target, and say where breakage in the middle is allowed (`aim-at-the-end-state`).
+- Send bulk reading to subagents and cap the files in each phase (`guard-the-context`).
 
 ## Plan-only mode
 

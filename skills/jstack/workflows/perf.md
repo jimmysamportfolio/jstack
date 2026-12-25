@@ -2,7 +2,7 @@
 
 You own the measurement. Tie every fix to a measurement. Don't read source instead of measuring.
 
-1. Capture a baseline on the real surface. Vet it with `measure`.
+1. Capture a baseline on the real surface. Name what limits the number before you change anything (`explain-the-number`). Vet it with `measure`.
 2. Trace the code to ground hypotheses. Try these in order, cheapest first, and stop when one meets the target:
    1. Don't do it. Stop work whose result nothing uses.
    2. Do it, but don't do it again.

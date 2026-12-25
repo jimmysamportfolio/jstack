@@ -6,8 +6,8 @@ You own the finish line. Define done, then drive to it without stopping.
 
 1. Write the finish line as a checkable predicate before the first step: tests green, repro fixed, all N PRs merged, pixel diff zero.
 2. Arrange a wake-up for every way the wait can end. An event to watch (CI, a merge) gets a watcher that wakes you on the event, plus a long timer as a fallback. No event gets a timer sized to when the result is worth checking.
-3. Each step makes the smallest change the evidence justifies, checks it against the predicate, commits if it moved, discards it if not.
-4. Problems you find on the way that block the goal are yours: broken skills, flaky checks, tooling failures. Fix them, in their own PR when they are out of scope. Surface only irreversible actions, product calls no experiment can settle, or a real dead end.
+3. Each step makes the smallest change the evidence justifies, checks it against the predicate, commits if it moved, discards it if not. Make each step safe to run again after a crash (`idempotent-operations`).
+4. Problems you find on the way that block the goal are yours: broken skills, flaky checks, tooling failures. Fix them, in their own PR when they are out of scope. Make any choice you can undo and say what you chose (`dont-block-on-the-human`). Surface only irreversible actions, product calls no experiment can settle, or a real dead end.
 5. Log each step with `decision-log`.
 6. Stop when the predicate holds. A plateau is not a stop. Change approach. Never relax the predicate to declare victory.
 
