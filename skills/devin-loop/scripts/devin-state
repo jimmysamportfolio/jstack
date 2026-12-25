@@ -6,7 +6,7 @@ usage: devin-state <owner/repo> <pr> [--wait SECONDS]
 --wait polls every 30 s until Devin has finished reviewing the current head, or the
 time runs out. Exit codes: 0 approved or clean, 1 findings to answer, 2 left for a
 person with no findings (escalated), 3 still reviewing or no review on this head,
-4 error, 5 Devin skipped the head.
+4 error, 5 Devin skipped the head, or skipped it again after a requested review.
 """
 import json
 import re
@@ -15,13 +15,15 @@ import sys
 import time
 
 DEVIN = "devin-ai-integration"
+SKIPPED = re.compile(r"skipped|credits", re.I)
+TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
 QUERY = """
 query($owner: String!, $name: String!, $n: Int!) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $n) {
       state headRefOid url
       commits(last: 1) { nodes { commit { status { contexts { context state description createdAt } } } } }
-      comments(last: 50) { nodes { body createdAt } }
+      comments(last: 50) { nodes { body createdAt authorAssociation } }
       reviews(last: 30) { nodes { author { login } state body submittedAt commit { oid } } }
       reviewThreads(first: 100) { nodes {
         id isResolved isOutdated path line
@@ -40,7 +42,24 @@ def fetch(repo, n):
         capture_output=True, text=True)
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip() or "gh api failed")
-    return json.loads(out.stdout)["data"]["repository"]["pullRequest"]
+    pr = json.loads(out.stdout)["data"]["repository"]["pullRequest"]
+    pr["skips"] = skips(repo, pr["headRefOid"]) if SKIPPED.search(devin_status(pr).get("description") or "") else []
+    return pr
+
+
+def devin_status(pr):
+    contexts = (((pr["commits"]["nodes"] or [{}])[0].get("commit") or {}).get("status") or {}).get("contexts") or []
+    return next((c for c in contexts if c["context"] == "Devin Review"), {})
+
+
+def skips(repo, head):
+    """When Devin skipped this head, oldest first. GraphQL only has the latest status."""
+    out = subprocess.run(["gh", "api", f"repos/{repo}/commits/{head}/statuses?per_page=100"],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr.strip() or "gh api failed")
+    return sorted(s["created_at"] for s in json.loads(out.stdout)
+                  if s["context"] == "Devin Review" and SKIPPED.search(s["description"] or ""))
 
 
 def clean(body):
@@ -57,14 +76,14 @@ def title(body):
 
 def assess(pr):
     head = pr["headRefOid"]
-    contexts = (((pr["commits"]["nodes"] or [{}])[0].get("commit") or {}).get("status") or {}).get("contexts") or []
-    status = next((c for c in contexts if c["context"] == "Devin Review"), {})
+    status = devin_status(pr)
     check = status.get("state", "NONE")
-    skipped = bool(re.search(r"skipped|credits", status.get("description") or "", re.I))
+    skipped = bool(SKIPPED.search(status.get("description") or ""))
+    asked = [c["createdAt"] for c in pr["comments"]["nodes"]
+             if c["body"].strip() == "/devin review" and c["authorAssociation"] in TRUSTED
+             and pr["skips"] and c["createdAt"] > pr["skips"][0]]
     # The old skip stays on the head for a few seconds after someone asks for a review.
-    requested = skipped and any(
-        c["body"].strip() == "/devin review" and c["createdAt"] > status["createdAt"]
-        for c in pr["comments"]["nodes"])
+    requested = skipped and any(t > pr["skips"][-1] for t in asked)
     on_head = [r for r in pr["reviews"]["nodes"]
                if (r["author"] or {}).get("login") == DEVIN and (r["commit"] or {}).get("oid") == head]
     # Autoapprover's approvals and escalations are verdicts, not reviews: it can approve
@@ -93,7 +112,7 @@ def assess(pr):
             "title": title(first["body"]),
         })
     if skipped and not requested:
-        verdict = "skipped"
+        verdict = "skipped-again" if asked else "skipped"
     elif not reviewed:
         verdict = "reviewing"
     elif approved and not any(t["severe"] for t in open_threads):
@@ -122,11 +141,12 @@ def report(repo, n, pr):
         "findings": "triage each open thread, fix or answer with evidence, resolve, push, then run again with --wait",
         "escalated": "stop: Devin wants a person for the risk above; no code change will flip it",
         "clean": "done: no open findings on a reviewed head; a required approval still needs a person",
-        "skipped": "comment /devin review once on this head, then run again with --wait; if it skips again, stop: no reviewer ran",
+        "skipped": "comment /devin review once on this head, then run again with --wait",
+        "skipped-again": "stop: Devin skipped the requested review too; no reviewer ran",
         "reviewing": "run again with --wait; if no review is running or requested on this head, comment /devin review",
     }[verdict]
     print(f"next: {nxt}")
-    return {"approved": 0, "clean": 0, "findings": 1, "escalated": 2, "reviewing": 3, "skipped": 5}[verdict]
+    return {"approved": 0, "clean": 0, "findings": 1, "escalated": 2, "reviewing": 3, "skipped": 5, "skipped-again": 5}[verdict]
 
 
 def main(argv):
