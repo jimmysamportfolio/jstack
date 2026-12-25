@@ -117,7 +117,7 @@ def report(repo, n, pr):
         "findings": "triage each open thread, fix or answer with evidence, resolve, push, then run again with --wait",
         "escalated": "stop: Devin wants a person for the risk above; no code change will flip it",
         "clean": "done: no open findings on a reviewed head; a required approval still needs a person",
-        "skipped": "stop: Devin skipped this head (credits or settings); no reviewer ran",
+        "skipped": "comment /devin review once on this head, then run again with --wait; if it skips again, stop: no reviewer ran",
         "reviewing": "run again with --wait; if no review is running on this head, comment /devin review",
     }[verdict]
     print(f"next: {nxt}")
