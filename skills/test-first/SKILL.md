@@ -8,7 +8,7 @@ user-invocable: false
 
 1. Name the intended behavior, the current behavior, and the smallest observable repro.
 2. Pick the narrowest check already used for that code path: unit, component, integration or regression test. If none is practical, don't build a harness from scratch. Use the closest executable check instead: a script, a repro command, browser automation, a log assertion.
-3. Write the smallest test that would have caught the bug. It encodes intended behavior, not the current implementation.
+3. Write the smallest test that would have caught the bug. It encodes intended behavior, not the current implementation (jstack's `test-behavior`).
 4. Run it before fixing. Confirm it fails for the right reason.
 5. Make the smallest fix that satisfies the intended behavior.
 6. Rerun it and confirm it passes. Commit the test before the fix.

@@ -1,9 +1,3 @@
----
-name: fanout
-description: Start N parallel workers, collect them all, and return one report. Use for parallel coverage over slices (packages, files, PRs), races between workers, audits, and independent verification.
-user-invocable: false
----
-
 # Fanout
 
 1. **Frame.** State the done condition and the report you'll return. Choose the shape: split into slices, race N workers on one brief, or both. For a race, declare the rule up front: first pass, rank all, or best of.

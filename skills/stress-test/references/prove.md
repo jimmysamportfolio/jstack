@@ -1,10 +1,4 @@
----
-name: formal-verify
-description: Prove a property tests rarely reach, such as a race, a retry, a state machine or an invariant, with a model checker or verifier, and leave a project-local skill that rechecks it. Also brings an existing verification back in line after the code changes. Use for "model-check this race", "prove this invariant", "can this ever double-deliver", or after merges that touched verified code.
-user-invocable: false
----
-
-# Formal verify
+# Prove
 
 A test checks the cases someone thought of. Formal verification checks every case in a stated scope: every step order in a model, every input up to a bound, or every input. Two modes: create and maintain.
 

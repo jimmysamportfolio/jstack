@@ -9,20 +9,29 @@ Load this skill once per task. Paths below are relative to this file's folder.
 
 ## Start every task
 
-1. Pick the workflow from the index below. Large, cross-cutting or unattended work, or a task no workflow fits, uses `workflows/big-plan.md`.
+1. Pick the workflow from the index below and open its file before you edit any code. Large, cross-cutting or unattended work, or a task no workflow fits, uses `workflows/big-plan.md`.
 2. Open your first message with the goal and the smallest change that meets it, in two lines, then the workflow you picked and its steps as a checklist. If your harness can track tasks, track the steps there too. Then proceed. Open every subagent brief, PR `## Why` and final report with the goal.
 3. When a workflow step names a helper skill, load it at that step. The steps are the bar, not suggestions.
-4. Read the principle file for each principle you apply.
+4. Apply the principles at the end of the workflow file as you reach each step.
 
 ## Rules that always hold
 
-- Prove it by running it. A claim of done needs the real command, flow, stored value or screenshot. "It compiles" and a self-report are not proof.
 - A change anyone can see on screen ships with before and after screenshots of the same state, side by side, in the PR itself, from the real app. That holds for small tweaks too.
-- Ship the smallest change the evidence justifies. A change that "might help" is a hypothesis. Revert it when the evidence does not back it.
-- Fix the root cause, not the place the symptom showed up.
 - Report only findings you verified by a run. Mark anything else as a guess.
 - A fork you could settle by running something gets a prototype (`workflows/prototype.md`), not a question.
-- Name the data shape before writing logic.
+
+## Principles
+
+Your workflow file ends with the principles for its kind of work. Apply them at each step. Four more belong to a moment, not a workflow. If your harness doesn't hand you one at its moment, open the file yourself:
+
+| Moment | Open |
+|---|---|
+| You are about to edit a test | `principles/test-behavior.md` |
+| You are about to commit, open a PR or say it's done | `principles/prove-it-works.md` |
+| You are about to ask the user something | `principles/dont-block-on-the-human.md` |
+| A command or file returns a wall of output | `principles/guard-the-context.md` |
+
+In your final report, name each principle that changed a decision and what it changed. Cite only ones you read this session.
 
 ## Autonomy
 
@@ -35,20 +44,16 @@ Load this skill once per task. Paths below are relative to this file's folder.
 
 | When | Use |
 |---|---|
-| Starting any agent or child thread | `delegate` |
-| Code that crosses a function boundary | `design-first` |
-| A contested design, or several valid shapes | `bakeoff` |
-| Parallel coverage, a race, an audit over slices | `fanout` |
+| Starting any agent or child thread, or parallel workers over slices | `delegate` |
+| Code that crosses a function boundary, a contested design, or several valid shapes | `design-first` |
 | A bug with a cheap local test path | `test-first` |
 | Before review | `no-comments` |
 | Any prose, your reply included | `plain-writing` |
 | Reporting any number you measured | `measure` |
-| Long or unattended work | `decision-log` |
 | Editing `.ts` or `.tsx` | `typescript` |
 | The repo has no scripted way to drive the real app, or its map is stale | `verify-app` |
-| Proving a state machine, race or invariant | `formal-verify` |
 | "How does X work", "why is X like this" | `explain` |
-| Review a change, "what could this break" | `stress-test` |
+| Review a change, "what could this break", or prove a state machine, race, retry or invariant can't go wrong | `stress-test` |
 | Open, drive or merge a PR (`careful` mode for risky ones) | `ship` |
 | Catch the user up, or resume someone's work | `catchup` |
 | A lesson worth keeping, or a repeated mistake | `learn` |
@@ -102,42 +107,6 @@ Open `workflows/<name>.md`.
 | Free disk: worktrees, simulators, caches | `cleanup` |
 
 Shipping, babysitting and merging PRs live in `ship`. Resuming another agent's work lives in `catchup`.
-
-## Principles
-
-Open `principles/<name>.md` before you apply one.
-
-**Shape**
-- `smallest-change`: sizing a diff, or tempted to add a layer or abstraction.
-- `data-shape-first`: before writing logic.
-- `model-the-domain`: stateful or branchy logic, or a shape assumption repeated across files.
-- `redesign-from-scratch`: fitting a new requirement into an existing design.
-- `subtract-before-you-add`: sequencing an addition, refactor or rewrite.
-- `minimize-reader-load`: code that is hard to trace.
-- `try-several-designs`: a new interaction or architecture with no precedent.
-- `experience-first`: product, UX or scope tradeoffs.
-- `aim-at-the-end-state`: planned rewrites and migrations.
-- `build-the-tool`: any non-trivial work. Build the script that does or proves it.
-
-**Boundaries and state**
-- `guard-the-boundaries`: validation, error handling, framework adapters.
-- `type-discipline`: designing types or signatures.
-- `idempotent-operations`: commands and loops that run amid crashes and retries.
-- `migrate-then-delete`: a new internal API while old callers exist.
-- `separate-shared-state`: concurrent actors that might write the same thing.
-
-**Proof**
-- `prove-it-works`: before you call anything done.
-- `fix-root-causes`: debugging.
-- `attack-the-premise`: two fixes with one premise failed the same check.
-- `small-checked-steps`: multi-step work, commit and PR order.
-- `test-behavior`: writing, changing or keeping a test.
-- `explain-the-number`: before you trust or report a number.
-
-**Working**
-- `guard-the-context`: large outputs, long files, fan-out planning.
-- `dont-block-on-the-human`: tempted to ask about reversible work.
-- `enforce-lessons`: writing the same instruction a second time.
 
 ## Help
 

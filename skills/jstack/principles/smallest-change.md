@@ -1,7 +1,1 @@
-# Smallest change
-
-Apply when sizing a diff, refactoring, or tempted to add an abstraction, a layer or a threaded signal.
-
-- Make the smallest change that solves the problem. Fewer lines beat elegant boilerplate.
-- Bias to deletion.
-- Make each decision in one place. Put it behind one source of truth and pass the result down as a plain value.
+Make the smallest change that meets the goal. Prefer deleting. Make each decision in one place and pass the result down as a plain value. A change that "might help" is a hypothesis, so revert it when the evidence doesn't back it.

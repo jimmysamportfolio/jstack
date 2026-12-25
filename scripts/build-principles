@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Copy each principle's text into the workflow files that list it.
+
+A workflow lists its principles in `<!-- principles: a b c -->`. This writes their text
+between that line and `<!-- /principles -->`. Edit `principles/<name>.md`, then rerun.
+
+  scripts/build-principles           rewrite the workflow files
+  scripts/build-principles --check   fail on a stale copy, an unlisted principle or a file too long
+"""
+import re
+import sys
+from pathlib import Path
+
+JSTACK = Path(__file__).resolve().parent.parent / "skills" / "jstack"
+BLOCK = re.compile(r"<!-- principles: ([a-z -]+) -->\n.*?<!-- /principles -->", re.S)
+MAX_WORKFLOW = 9000  # Claude Code cuts a hook's output at 10,000 characters
+
+
+def main():
+    check = "--check" in sys.argv[1:]
+    texts = {p.stem: " ".join(p.read_text().split()) for p in (JSTACK / "principles").glob("*.md")}
+    used, problems = set(), []
+    for path in sorted((JSTACK / "workflows").glob("*.md")):
+        old = path.read_text()
+
+        def fill(match):
+            names = match.group(1).split()
+            used.update(names)
+            problems.extend(f"{path.name}: no principles/{n}.md" for n in names if n not in texts)
+            lines = "\n".join(f"- `{n}`: {texts.get(n, '')}" for n in names)
+            return f"<!-- principles: {' '.join(names)} -->\n{lines}\n<!-- /principles -->"
+
+        new = BLOCK.sub(fill, old)
+        if len(new) > MAX_WORKFLOW:
+            problems.append(f"{path.name}: {len(new)} characters, over {MAX_WORKFLOW}")
+        if new != old and check:
+            problems.append(f"{path.name}: stale, run scripts/build-principles")
+        elif new != old:
+            path.write_text(new)
+    used.update(re.findall(r"principles/([a-z-]+)\.md", (JSTACK / "SKILL.md").read_text()))
+    problems.extend(f"principles/{n}.md: no workflow or moment lists it" for n in sorted(set(texts) - used))
+    problems.extend(f"SKILL.md: no principles/{n}.md" for n in sorted(used - set(texts)))
+    for problem in problems:
+        print(problem, file=sys.stderr)
+    if not problems:
+        print(f"build-principles: {len(texts)} principles, all placed")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,7 +1,1 @@
-# Separate shared state
-
-Apply when concurrent actors might write the same file, branch, key or object.
-
-First ask whether they need one shared object or are publishing independent facts. By default give each actor its own file, key, branch or state directory, and merge only where the state is read. Two workers writing their own field into one `state.json` is still shared mutation.
-
-Serialize only when one shared target is a real invariant, and do it in structure: a lockfile, a single writer, sequential phases, compare-and-swap. Instructions are not concurrency control.
+When two actors could write the same file, branch, key or object, give each its own and merge where it is read. When one target is truly required, enforce it in code: a single writer, a lock, or compare-and-swap. Instructions are not a lock.

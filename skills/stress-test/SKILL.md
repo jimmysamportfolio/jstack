@@ -1,13 +1,13 @@
 ---
 name: stress-test
-description: Before a change ships, try to break it and find what it could break elsewhere. Adversaries attack the change, and every finding must be proven by a run. Then it finds the one fact the change is safe because of and proves it with real code. Report only, no fixes. Use for "stress test", "interrogate", "adversarial review", "tear this apart", "find blind spots", "blast radius", or "what could this break".
+description: Before a change ships, try to break it and find what it could break elsewhere. Adversaries attack the change, and every finding must be proven by a run. Then it finds the one fact the change is safe because of and proves it with real code. Its prove mode runs a model checker or verifier on a race, a retry, a state machine or an invariant. Report only, no fixes. Use for "stress test", "interrogate", "adversarial review", "tear this apart", "find blind spots", "blast radius", "what could this break", "model-check this race", "prove this invariant", "can this ever double-deliver", or after merges that touched verified code.
 ---
 
 # Stress-test
 
 Report only. Don't apply fixes.
 
-Run both modes by default. "What could this break" or a small diff you don't trust runs blast radius alone. "Interrogate" or "tear this apart" runs attack alone.
+Run attack and blast radius by default. "What could this break" or a small diff you don't trust runs blast radius alone. "Interrogate" or "tear this apart" runs attack alone. "Prove this can't happen" runs prove alone.
 
 ## Scope and intent
 
@@ -31,11 +31,16 @@ Listing callers is not the job. The job is the breakage grep won't show.
 4. Give each risk a real chance and a real cost. Cite a real `file:line`. Never invent a caller or an API.
 5. Prove the one fact by a script or test that runs the real code. Say how far you got: you said so, you pointed at the line, you showed the bad case can't happen, you ran it, or you reproduced it in the running app.
 
+## prove
+
+Tests check the cases someone thought of. Prove checks every case in a stated scope. Run it when the user asks, or when the change's safety fact is about a race, a retry, a state machine or an invariant and tests rarely reach the bad case. Follow `references/prove.md`: create mode for a new proof, maintain mode after a change to verified code. It adds a model or check and its own rerun command, and never edits product code.
+
 ## Report
 
 - **Intent.** The restatement.
 - **Findings.** Each verified finding with its command, its output, how it breaks the intent, and who found it. Say "no verified findings" when none survive.
 - **The safety fact.** The fact, how far you proved it, and the proof. Write "unproven" if you couldn't.
+- **Proof.** Only when prove ran: the property, the bounds, the result, any counterexample as steps, and the rerun command.
 - **Risks and cleared.** Each risk with `file:line`, likelihood, cost and how to check. Then what you checked and why it's fine.
 - **Dropped.** For each adversary, how many findings were dropped and why.
 - **Before you merge.** The cheapest test or repro that catches the real bug, including scripts you wrote.

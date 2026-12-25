@@ -1,10 +1,1 @@
-# Idempotent operations
-
-Apply to commands, lifecycle steps and loops that run amid crashes and retries.
-
-Every state-changing operation converges to the right state however many times it runs and wherever the last run stopped.
-
-- Derive each step from the state that exists, not from what the last run meant to do. Read the current state, compare it to the goal, apply only the difference.
-- Anything a run leaves behind (a lock, a temp file, a half-written record, a claimed job) must be recognizably stale to the next run. Write to a temp path and rename it into place.
-
-Test: what happens if this runs twice? What if the last run crashed at every possible point?
+For a command, job, retry or loop, ask what happens if it runs twice, or if the last run crashed at any point. Read the current state and apply only the difference. Write to a temp path and rename. Make a leftover lock or claim recognizably stale.

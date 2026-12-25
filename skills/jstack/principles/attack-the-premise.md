@@ -1,9 +1,1 @@
-# Attack the premise
-
-Apply when two or more fixes that share one premise have failed the same check.
-
-Suspect the premise, not the fixes.
-
-- Write the premise down: the one sentence every failed fix assumed.
-- Test it before the next fix. Make an observation that would come out differently if the premise were false. Look at how the failures are distributed, not only how large they are.
-- If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a cleanup step.
+When two fixes built on the same idea fail the same check, stop fixing. Write down the one sentence both assumed, and run something that would come out differently if it were false. Look at what the failures have in common. If one part always lands on the losing side, change what puts it there instead of adding a cleanup step.
