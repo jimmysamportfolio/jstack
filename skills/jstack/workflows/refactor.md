@@ -2,7 +2,7 @@
 
 You own the contract. The structure changes, the behavior does not. If the cleanup reveals a bug or a missing feature, split it out and ship the structural change first.
 
-1. Pin current behavior first: a characterization test, snapshot or equivalence script. Type checks and lint are not a pin. The pin tests what callers observe, so it survives the reshape (`test-behavior`).
+1. Pin current behavior first: a characterization test, snapshot or equivalence script. Type checks and lint are not a pin. When no committed test covers the behavior, commit the pin as one, oddities included. A scratch script protects nothing after you leave. The pin tests what callers observe, so it survives the reshape (`test-behavior`).
 2. Name the structure the code is missing (`model-the-domain`). The reshape must delete branches or invalid states, not add indirection.
 3. Name the target shape: the module layout, types and call graph you would build today, with no compatibility layer for the middle steps (`aim-at-the-end-state`). Run `design-first` if it crosses a function boundary.
 4. Subtract first (`subtract-before-you-add`): dead code, one-caller wrappers, redundant validators, orphan references.
