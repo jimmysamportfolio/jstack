@@ -23,7 +23,6 @@ query($owner: String!, $name: String!, $n: Int!) {
     pullRequest(number: $n) {
       state headRefOid url
       commits(last: 1) { nodes { commit { status { contexts { context state description createdAt } } } } }
-      comments(last: 50) { nodes { body createdAt authorAssociation } }
       reviews(last: 30) { nodes { author { login } state body submittedAt commit { oid } } }
       reviewThreads(first: 100) { nodes {
         id isResolved isOutdated path line
@@ -43,7 +42,14 @@ def fetch(repo, n):
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip() or "gh api failed")
     pr = json.loads(out.stdout)["data"]["repository"]["pullRequest"]
-    pr["skips"] = skips(repo, pr["headRefOid"]) if SKIPPED.search(devin_status(pr).get("description") or "") else []
+    pr["skips"], pr["requests"] = [], []
+    if SKIPPED.search(devin_status(pr).get("description") or ""):
+        pr["skips"] = sorted(s["created_at"] for s in rest(f"repos/{repo}/commits/{pr['headRefOid']}/statuses?per_page=100")
+                             if s["context"] == "Devin Review" and SKIPPED.search(s["description"] or ""))
+        since = pr["skips"][0]
+        pr["requests"] = [c["created_at"] for c in rest(f"repos/{repo}/issues/{n}/comments?per_page=100&since={since}")
+                          if c["body"].strip() == "/devin review" and c["author_association"] in TRUSTED
+                          and c["created_at"] > since]
     return pr
 
 
@@ -52,14 +58,12 @@ def devin_status(pr):
     return next((c for c in contexts if c["context"] == "Devin Review"), {})
 
 
-def skips(repo, head):
-    """When Devin skipped this head, oldest first. GraphQL only has the latest status."""
-    out = subprocess.run(["gh", "api", f"repos/{repo}/commits/{head}/statuses?per_page=100"],
-                         capture_output=True, text=True)
+def rest(path):
+    """Every item from every page of a REST list."""
+    out = subprocess.run(["gh", "api", "--paginate", "--jq", ".[]", path], capture_output=True, text=True)
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip() or "gh api failed")
-    return sorted(s["created_at"] for s in json.loads(out.stdout)
-                  if s["context"] == "Devin Review" and SKIPPED.search(s["description"] or ""))
+    return [json.loads(line) for line in out.stdout.split("\n") if line]
 
 
 def clean(body):
@@ -79,11 +83,8 @@ def assess(pr):
     status = devin_status(pr)
     check = status.get("state", "NONE")
     skipped = bool(SKIPPED.search(status.get("description") or ""))
-    asked = [c["createdAt"] for c in pr["comments"]["nodes"]
-             if c["body"].strip() == "/devin review" and c["authorAssociation"] in TRUSTED
-             and pr["skips"] and c["createdAt"] > pr["skips"][0]]
     # The old skip stays on the head for a few seconds after someone asks for a review.
-    requested = skipped and any(t > pr["skips"][-1] for t in asked)
+    requested = skipped and any(t > pr["skips"][-1] for t in pr["requests"])
     on_head = [r for r in pr["reviews"]["nodes"]
                if (r["author"] or {}).get("login") == DEVIN and (r["commit"] or {}).get("oid") == head]
     # Autoapprover's approvals and escalations are verdicts, not reviews: it can approve
@@ -112,7 +113,7 @@ def assess(pr):
             "title": title(first["body"]),
         })
     if skipped and not requested:
-        verdict = "skipped-again" if asked else "skipped"
+        verdict = "skipped-again" if pr["requests"] else "skipped"
     elif not reviewed:
         verdict = "reviewing"
     elif approved and not any(t["severe"] for t in open_threads):
