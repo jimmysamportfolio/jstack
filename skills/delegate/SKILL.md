@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: How to start, brief, checkpoint and close any other agent, from a quick read-only subagent to a nested worker that edits a repo and opens a PR. Use before starting any agent, sending a worker its next step or a review comment, acting on a worker's report, keeping the roster, or closing out workers and worktrees.
+description: How to start, brief, checkpoint and close any other agent, from a quick read-only subagent to a worker that edits a repo and opens a PR. Use before starting any agent, sending a worker its next step or a review comment, acting on a worker's report, keeping the roster, or closing out workers and worktrees.
 user-invocable: false
 ---
 
@@ -8,12 +8,12 @@ user-invocable: false
 
 ## Pick the vehicle
 
-| Work | In T3 | Outside T3 |
-|---|---|---|
-| Quick read-only work: a search, an audit, a count, research | A native subagent | A native subagent |
-| Repo edits | A nested worker (`delegate_task`), one per repo per PR | A subagent in its own worktree |
+| Work | Vehicle |
+|---|---|
+| Quick read-only work: a search, an audit, a count, research | A subagent |
+| Repo edits | A worker: a background subagent with its own checkout, one per repo per PR |
 
-Nested workers show under the orchestrator, so the user follows one thread. Start a separate top-level thread only when the user asks for one.
+Use the harness's own subagents, even in T3, whose advice to use `delegate_task` for these this overrides. They show under the orchestrator, so the user follows one thread. Use `delegate_task` only for another provider's model. Start a separate top-level thread only when the user asks for one.
 
 For several workers at once (slices of an audit, a race, independent checks), follow `references/fanout.md`: one brief shape, every slice gets a result, one report.
 
@@ -24,25 +24,25 @@ An orchestrator (a thread that plans and doesn't edit) never edits repo code its
 The brief is all the agent knows, and it starts in your folder, not the repo's. If the user or project keeps its own orchestration rules or brief template, those win over this skill.
 
 - First line: `Load the jstack skill with your skill tool and follow its "Working as a delegate" section before anything else. If you have no skill tool or it cannot load jstack, read <absolute path to the jstack SKILL.md>.`
-- **Where.** The repo, ticket, branch and the checkout's absolute path. "Run every command from the checkout, and read its agent instruction files first. Before editing, state the checkout, the branch and the PR."
+- **Where.** The repo, ticket, branch and the checkout's absolute path. "Start every command with `cd <checkout> &&`, and read its agent instruction files first. Before editing, state the checkout, the branch and the PR."
 - **The job.** The goal, what's decided, file paths with line numbers, what to build, and what done means.
 - **How to work.** The project's rules, how to verify end to end on real data, kill processes by PID only, never merge, push and open the PR ready. With no remote, commit on the branch. The orchestrator then merges it when the user asks.
 - **Checkpoints.** Commit and push each finished unit before starting the next. Log each decision in the file you name, per jstack's `references/decision-log.md`.
 - **Report.** The final message: PR link if there is one, head SHA, check and review state, and any question with options and a recommendation.
 
-## Start a nested worker
+## Start a worker
 
-1. Make its checkout: the user's script if their rules name one, else `git worktree add` from the freshly fetched default branch, or the local default branch when the repo has no remote. Leave `isolation` out. T3 can only isolate the orchestrator's own project, which can't pick one repo out of a folder of many.
-2. Call `delegate_task` with `title` (what it does in a few plain words), `role: "implementation"`, `target` with the model and effort from the user's rules, a `clientRequestId` you reuse on a retry, and the brief as `task`.
+1. Make its checkout: the user's script if their rules name one, else `git worktree add` from the freshly fetched default branch, or the local default branch when the repo has no remote.
+2. Start the subagent in the background, with a description that says what it does, the model from the user's rules, and the brief as its prompt.
 3. Add its row to the roster.
 
-Send a follow-up with `t3_thread_send` to its `childThreadId`. The worker keeps its memory and its checkout.
+Send a follow-up to the same subagent by its id (`SendMessage`). It keeps its memory and its checkout.
 
 ## Wait
 
 | Waiting on | Wake |
 |---|---|
-| A nested worker | T3 wakes you with its final message when its turn ends, and when it asks a question. Answer that with `t3_pending_request`, or take it to the user. Don't poll it and set no timer. |
+| A worker | The harness wakes you with its final message. It can't ask mid-run, so a question comes in that message. Don't poll it and set no timer. |
 | A PR's checks | In T3: `watch_pull_request` on the PR with `until: "checks"`. T3 doesn't wake you for checks that had already finished, so if the call returns a `checksState` other than pending, act on it now, unless it's the failure you already sent back and the worker hasn't pushed a new head yet. Call it once per PR: the watch stays on across wakes. It stops after 10 comment-only wakes in a row, so watch again if review comments keep coming. Add a stall timer (a background `sleep 5400; echo stall`), since a check that hangs wakes nothing. Outside T3: a background loop on `gh pr view <n> --json statusCheckRollup,headRefOid` that exits when nothing is pending on the head you're waiting for, with a timeout. |
 | A merge | A background loop on `state` and `isInMergeQueue` that exits on merged, closed or left-the-queue, with a timeout. Keep it in T3 too: a merge started from the CLI may not wake the PR watch. |
 
@@ -63,9 +63,9 @@ Start each loop with the harness's own background mode, never a trailing `&`, an
 
 ## Roster and checkpoints
 
-Keep `roster.md` in the feature's notes folder, and put it at the end of `catchup all`. One row per worker: what it does, repo, ticket, branch, checkout, `childThreadId`, decision log, PR (descriptive link), and state (working, in review, blocked on what, merged). Update it whenever a row changes, so a new orchestrator can pick up from the file alone.
+Keep `roster.md` in the feature's notes folder, and put it at the end of `catchup all`. One row per worker: what it does, repo, ticket, branch, checkout, agent id, decision log, PR (descriptive link), and state (working, in review, blocked on what, merged). Update it whenever a row changes, so a new orchestrator can pick up from the file alone.
 
-If a worker is lost, start a new one on the same checkout. Give it the original brief, every later directive, and the decision log.
+If a worker is lost, for example because the orchestrator's session restarted, start a new one on the same checkout. Give it the original brief, every later directive, and the decision log.
 
 A row parked on the user keeps what it waits on in its state ("waits on the user's before/after look"). Show it again only when the user asks for a status, until answered. A parked PR that falls off the list goes stale against main.
 
