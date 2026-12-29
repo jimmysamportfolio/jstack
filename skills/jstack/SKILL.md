@@ -44,7 +44,7 @@ In your final report, name each principle that changed a decision and what it ch
 
 | When | Use |
 |---|---|
-| Starting any agent or child thread, or parallel workers over slices | `delegate` |
+| Starting any agent, or parallel workers over slices | `delegate` |
 | Code that crosses a function boundary, a contested design, or several valid shapes | `design-first` |
 | A bug with a cheap local test path | `test-first` |
 | Before review | `no-comments` |
