@@ -58,6 +58,8 @@ Start each loop with the harness's own background mode, never a trailing `&`, an
 - Send review comments back to the same worker: quote each comment with its file and line and say what fix you expect.
 - A failing check or a review finding goes straight back in the same turn, even while the user has paused other work. Only merges, production promotes, product choices and anything irreversible wait on the user.
 - Merge only when the user asks.
+- Ask the user for each thing once, with the context to answer it. Leave it out of later reports unless it changed.
+- An ask belongs to the thread that does the work. Keep other threads' asks out of your reports. If the user answers one in your chat, pass the answer to that thread, say so in one line, and leave the rest to it.
 
 ## Roster and checkpoints
 
@@ -65,7 +67,7 @@ Keep `roster.md` in the feature's notes folder, and put it at the end of `catchu
 
 If a worker is lost, start a new one on the same checkout. Give it the original brief, every later directive, and the decision log.
 
-A row parked on the user keeps what it waits on in its state ("waits on the user's before/after look") and goes back in front of the user in every status until answered. A parked PR that falls off the list goes stale against main.
+A row parked on the user keeps what it waits on in its state ("waits on the user's before/after look"). Show it again only when the user asks for a status, until answered. A parked PR that falls off the list goes stale against main.
 
 ## Close out
 
