@@ -28,14 +28,14 @@ If the user or project keeps its own orchestration rules (for example a local in
 - For a T3 child thread, the next line is exactly `You're a child thread of <who>'s <feature> orchestrator (thread id <id>).` Hooks key on that wording.
 - Then: the repo, ticket and branch. "Before editing, state the working directory, the branch and the PR."
 - **The job.** The goal, what's decided, file paths with line numbers, what to build, and what done means.
-- **How to work.** The repo's own rules, how to verify end to end on real data, kill processes by PID only, never merge, push and open the PR ready.
+- **How to work.** The repo's own rules, how to verify end to end on real data, kill processes by PID only, never merge, push and open the PR ready. With no remote, commit on the branch and report the head SHA instead. The orchestrator then merges it when the user asks.
 - **Report.** What to send back and where: PR link, head SHA, check and review state, and any question with options and a recommendation.
 
 Set the model and effort explicitly on every launch, from the user's rules.
 
 ## Launch a T3 child thread
 
-Call `t3_thread_launch` with every field set: `title` (the orchestrator's exact title, then ` - `, then what this thread does in a few plain words, even for a lone child; no ticket numbers or repo names), `projectId` (from the user's lookup command if their rules name one, else `t3_project_list`; never from memory), `modelSelection` from the user's rules, `workspaceStrategy` `{type: "worktree", baseRef: "origin/main", branch, startFromOrigin: true}` (or `existing_worktree` with `worktreePath`), a `clientRequestId` you reuse on a retry, and the brief as `message`. Then `t3_thread_wait` with a 30 to 60 second timeout to confirm it is running.
+Call `t3_thread_launch` with every field set: `title` (the orchestrator's exact title, then ` - `, then what this thread does in a few plain words, even for a lone child; no ticket numbers or repo names), `projectId` (from the user's lookup command if their rules name one, else `t3_project_list`; never from memory), `modelSelection` from the user's rules, `workspaceStrategy` `{type: "worktree", baseRef: "origin/main", branch, startFromOrigin: true}` (or `existing_worktree` with `worktreePath`; for a repo with no remote, `baseRef` is its local default branch and `startFromOrigin` is false), a `clientRequestId` you reuse on a retry, and the brief as `message`. Then `t3_thread_wait` with a 30 to 60 second timeout to confirm it is running.
 
 Children can't watch PRs. They report with `t3_thread_send` to the orchestrator's thread id and stop.
 

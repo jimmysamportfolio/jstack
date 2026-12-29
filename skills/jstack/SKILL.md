@@ -18,7 +18,7 @@ Load this skill once per task. Paths below are relative to this file's folder.
 
 - A change anyone can see on screen ships with before and after screenshots of the same state, side by side, in the PR itself, from the real app. That holds for small tweaks too.
 - Report only findings you verified by a run. Mark anything else as a guess.
-- While building, a fork you could settle by running something gets a prototype (`workflows/prototype.md`), not a question. What to build is the user's call, so ask.
+- While building, a fork you could settle by running something gets a prototype (`workflows/prototype.md`), not a question. What to build is the user's call, so ask. A delegate puts that question to whoever started it.
 
 ## Principles
 
@@ -36,7 +36,6 @@ In your final report, name each principle that changed a decision and what it ch
 ## Autonomy
 
 - Just do it. Reversible work and routine outside actions, such as ticket updates or starting a job, go ahead without asking.
-- A question, research or a plan is not a request to start machines, containers or experiments. Neither is an offer the user didn't answer. Say what you'd run and what it costs, then wait for a yes.
 - Always pause for irreversible actions: a force-push to a shared branch, a deploy, deleting data, or a message to someone outside the run.
 - "Don't stop", "going to bed" or "run until done" means keep going without pausing.
 - No is an acceptable answer. When asked whether to do something, give your real judgment. Push back or say a thing does not earn its place.
