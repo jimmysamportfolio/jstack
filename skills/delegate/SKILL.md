@@ -29,7 +29,7 @@ If the user or project keeps its own orchestration rules (for example a local in
 - Then: the repo, ticket and branch. "Before editing, state the working directory, the branch and the PR."
 - **The job.** The goal, what's decided, file paths with line numbers, what to build, and what done means.
 - **How to work.** The repo's own rules, how to verify end to end on real data, kill processes by PID only, never merge, push and open the PR ready. With no remote, commit on the branch and report the head SHA instead. The orchestrator then merges it when the user asks.
-- **Report.** What to send back and where: PR link, head SHA, check and review state, and any question with options and a recommendation.
+- **Report.** What to send back and where: PR link if there is one, head SHA, check and review state, and any question with options and a recommendation.
 
 Set the model and effort explicitly on every launch, from the user's rules.
 
