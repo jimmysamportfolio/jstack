@@ -25,12 +25,23 @@ Use `gh` by default. Run every command with `-R <owner>/<repo>` when you are out
 - Never merge a PR another agent thread owns, or one labeled `do-not-merge`, or one with a standing change request.
 - Never use `--admin`, `--no-verify` or a bypass of required checks or reviews.
 
+## Readable PRs
+
+A person reads the PR, so size it for one sitting. Use judgment. These are guides, not limits:
+
+- One PR does one thing, and a reader can say what in a sentence.
+- Around 15 files or 400 lines to read, look for a split. Leave out tests, images, lockfiles, generated files and deletions when you count.
+- Good places to cut: shared parts before what uses them, moves and renames apart from behavior, one feature or screen per PR, and the switch that users see last.
+- Every PR in the stack leaves trunk working.
+- Keep it whole when a split would be harder to follow, such as a rename across many files. Say why in one line of the body.
+- A PR grows as feedback comes in. When it outgrows the guide, split it before asking for a review.
+
 ## open
 
 1. Work in a worktree off trunk with no unrelated changes. Rebase into small commits that each land on their own.
 2. Run `no-comments` over the diff.
 3. Title `type(scope): subject`, naming a real symbol when one carries the change. Follow the repo's own title rule when it has one.
-4. Body: a one-minute briefing under 40 lines, written through `plain-writing`, with these headings in order, empty ones dropped: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected options a reviewer would ask about), `## Blast radius`, `## Verification`. Link long logs and tables instead of pasting them.
+4. Body: a one-minute briefing under 40 lines, written through `plain-writing`, with these headings in order, empty ones dropped: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected options a reviewer would ask about), `## Blast radius`, `## Verification`. Link long logs and tables instead of pasting them. When the PR is part of a stack or hard to enter, open the body with its place ("3 of 9") and the files to read first.
 5. Stack a follow-up on its parent's branch. Open every PR ready for review, never as a draft.
 
 ## drive
