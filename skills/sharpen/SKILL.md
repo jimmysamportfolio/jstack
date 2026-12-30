@@ -1,6 +1,6 @@
 ---
 name: sharpen
-description: Before starting a task, make sure the agent understood it and make the prompt deeper, not bigger. Restates the goal, asks what a top expert would do differently, teaches the expert words, and rewrites the prompt. Returns the prompt and does not do the task. Use for "sharpen", "restate this", "in your own words", "what are the right words for this", or before sending a big prompt.
+description: Before starting a task, make sure the agent understood it and make the prompt deeper, not bigger. Restates the goal, asks what a top expert would do differently, and rewrites the prompt. Returns the prompt and does not do the task. Use for "sharpen", "restate this", "in your own words", or before sending a big prompt.
 ---
 
 # Sharpen
@@ -23,16 +23,3 @@ Before rewriting, answer four questions:
 4. What, other than you or the user, would show the result is right?
 
 Then rewrite the prompt to ask for exactly that. The rewrite asks the agent to prototype any choice an experiment can settle and recommend from what it observed. It leaves product and preference calls that no experiment can settle to the user.
-
-## words
-
-Teach the expert words for what the user is building, from their own files, code and description, not a summary.
-
-If the description could name more than one problem, first list the two or three it could be, each with the term that names it and the sign that tells it apart. Then teach the words for the most likely one and say why.
-
-1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each: the word, its meaning in one plain sentence, the part of their description it names, one real project or paper that uses it that way with a link, and what it lets them ask an agent for.
-2. Pick two or three neighboring fields that solved the same shape of problem under other names. Say what carries over, where the analogy breaks, and which terms come back.
-3. Name what they didn't mention but should care about.
-4. Rewrite their description with the new words.
-
-Open every link and confirm it uses the term that way. Cut any citation you can't confirm.

@@ -25,3 +25,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+`glossary` adapts the `domain-modeling` skill from [mattpocock/skills](https://github.com/mattpocock/skills), and its check follows the glossary lint in [mattpocock/cookout](https://github.com/mattpocock/cookout). Both are under the same MIT license text as above, Copyright (c) 2026 Matt Pocock.

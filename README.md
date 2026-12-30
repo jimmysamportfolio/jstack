@@ -8,7 +8,7 @@ jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pst
 
 | Skill | When |
 |---|---|
-| `sharpen` | Before starting: restate the goal, deepen the prompt, learn the expert words. |
+| `sharpen` | Before starting: restate the goal, and deepen the prompt. |
 | `explain` | Understanding code: how it works, why it is that way, or a plain lesson. |
 | `catchup` | Coming back: this chat, across chats, resuming an agent, a plain restatement, or everything in flight. |
 | `stress-test` | Before it ships: adversaries try to break it, the one fact it is safe because of gets proven, and a model checker proves races and invariants. |
@@ -17,7 +17,7 @@ jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pst
 | `learn` | Agents keep messing up: turn a lesson into a check, a type, a lint or a skill edit. |
 | `automate` | Something should run on its own: pick a runner, create the job, prove it once. |
 
-`jstack` loads on its own for any coding task. It restates the goal, picks a workflow, applies the principles, and calls its helper skills (`delegate`, `design-first`, `test-first`, `no-comments`, `plain-writing`, `measure`, `typescript`, `verify-app`). Those are hidden from the slash menu.
+`jstack` loads on its own for any coding task. It restates the goal, picks a workflow, applies the principles, and calls its helper skills (`delegate`, `design-first`, `glossary`, `test-first`, `no-comments`, `plain-writing`, `measure`, `typescript`, `verify-app`). Those are hidden from the slash menu.
 
 ## Layout
 
@@ -39,7 +39,9 @@ The three mirrored skills keep `~/.agents/skills` as their source. A launchd job
 
 `scripts/build-principles --check` fails when a workflow's copy of a principle is stale, or when a principle has no workflow or moment.
 
-Run both before every PR.
+`scripts/test-check-words` tests the `glossary` skill's check on throwaway repos.
+
+Run all three before every PR.
 
 ## Using it elsewhere
 

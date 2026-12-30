@@ -46,6 +46,7 @@ In your final report, name each principle that changed a decision and what it ch
 |---|---|
 | Starting any agent, or parallel workers over slices | `delegate` |
 | Code that crosses a function boundary, a contested design, or several valid shapes | `design-first` |
+| A word two people could read differently, or a change to a `GLOSSARY.md` | `glossary` |
 | A bug with a cheap local test path | `test-first` |
 | Before review | `no-comments` |
 | Any prose, your reply included | `plain-writing` |
