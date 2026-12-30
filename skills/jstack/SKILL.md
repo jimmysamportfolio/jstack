@@ -106,4 +106,4 @@ Open `workflows/<name>.md`.
 | Drive to a finish line unattended ("going to bed", "run until done"), or run a queue of PRs | `autopilot` |
 | Stop cleanly so someone can resume | `pause` |
 | Big or cross-cutting work, or a multi-PR plan | `big-plan` |
-| Free disk: worktrees, simulators, caches | `cleanup` |
+| Clean up temp folders, or free disk: worktrees, simulators, caches | `cleanup` |
