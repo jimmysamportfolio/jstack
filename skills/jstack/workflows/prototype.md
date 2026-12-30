@@ -14,6 +14,6 @@ You own the decision, not the code. The prototype is thrown away. Speed beats po
 ## Principles for this work
 
 <!-- principles: try-several-designs experience-first -->
-- `try-several-designs`: When the codebase has no precedent, or the choice depends on feel, build two or three throwaways and compare them side by side before you commit. Use `workflows/prototype.md`, or `design-first`'s bakeoff for code.
-- `experience-first`: When the easy build and the user's experience conflict, pick the experience. The user is whoever consumes the work, including the next engineer. Every feature and control must earn its place. Get alignment, spacing, transitions, feedback and error states right.
+- `try-several-designs`: When a choice depends on feel, or a new interaction has no precedent here, compare a few throwaways side by side before you commit. Use `workflows/prototype.md`, or `design-first`'s bakeoff for code.
+- `experience-first`: When the easy build and the user's experience conflict, pick the experience. The user is whoever consumes the work, including the next engineer. Every feature and control must earn its place. Don't leave out feedback and error states.
 <!-- /principles -->

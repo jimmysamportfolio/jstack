@@ -23,5 +23,5 @@ Steps:
 ## Principles for this work
 
 <!-- principles: explain-the-number -->
-- `explain-the-number`: Before you measure, write down the decision, the result that would change it and the noise floor. Before you trust a number, name what limits it from a profile, and rule out errors, skipped or cached work, an untuned side and noise. Report the run count, spread and limiter with it. For performance, load `measure`. For an eval, check that every run did the task, the gap holds across trials and the scenario matters.
+- `explain-the-number`: Before you measure, know what result would change the decision and how big the noise is. Before you trust a number, name what limits it from a profile, and rule out errors, skipped or cached work, an untuned side and noise. Report the run count, spread and limiter with it. For an eval, check that every run did the task, the gap holds across trials and the scenario matters.
 <!-- /principles -->

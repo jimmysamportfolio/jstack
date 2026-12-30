@@ -16,6 +16,6 @@ You own the metric and the experiment's honesty. One change, one measurement, ke
 ## Principles for this work
 
 <!-- principles: explain-the-number attack-the-premise -->
-- `explain-the-number`: Before you measure, write down the decision, the result that would change it and the noise floor. Before you trust a number, name what limits it from a profile, and rule out errors, skipped or cached work, an untuned side and noise. Report the run count, spread and limiter with it. For performance, load `measure`. For an eval, check that every run did the task, the gap holds across trials and the scenario matters.
+- `explain-the-number`: Before you measure, know what result would change the decision and how big the noise is. Before you trust a number, name what limits it from a profile, and rule out errors, skipped or cached work, an untuned side and noise. Report the run count, spread and limiter with it. For an eval, check that every run did the task, the gap holds across trials and the scenario matters.
 - `attack-the-premise`: When two fixes built on the same idea fail the same check, stop fixing. Write down the one sentence both assumed, and run something that would come out differently if it were false. Look at what the failures have in common. If one part always lands on the losing side, change what puts it there instead of adding a cleanup step.
 <!-- /principles -->

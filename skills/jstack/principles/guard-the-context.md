@@ -1,1 +1,1 @@
-Send bulk reading to subagents and keep their summaries. Save large output to a file and read slices. Cap the files in each phase.
+Send bulk reading to a subagent when a summary is enough. Save large output to a file and read slices.
