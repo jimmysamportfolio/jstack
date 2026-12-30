@@ -21,10 +21,11 @@ Open the lines that do the thing now, even if you read them earlier, and link th
 ## break down
 
 1. **Start.** Say in two or three sentences what the things have in common and which problem they solve.
-2. **Concepts.** List the parts by name, each with its sub-concepts and one plain line on what it does. Put each one after the ones it's built from. Once a concept is explained, use it as one block. When several systems are built on the same thing, explain that thing once, then show only what each system adds around it.
-3. **Fundamentals.** List what the concepts rest on, such as memory or threads: what it is, the one fact about it that the connections below depend on, and where it's used here. Don't teach or quiz them.
-4. **Connections.** Put most of the work here. Where it fits, order them along one real event, such as one machine starting, so each connection leads to the next. For each one, name the concepts that meet, say what one does to the other, and what follows from it. Where two systems choose differently at the same spot, say what each choice costs.
-5. **Pick.** Ask the person to say what they already know, or to name the concept or connection to go deeper on. Say which one you'd take first, and why.
+2. **Concepts.** Name the parts, each with its sub-concepts, and put each one after the ones it's built from. Give every one a short paragraph: what it is, which problem it solves, and how it does that, with a real example or value. A label with a few words explains nothing. "Placement: picks the server" leaves out why somebody has to pick, what it looks at and how it decides. "Like X, with more features" leaves out the features.
+3. **Several systems.** When they're built on the same thing, explain that thing once. Then give each system its own paragraph: what it was made for, what it uses, and what it adds.
+4. **Fundamentals.** List what the concepts rest on, such as memory or threads, with two or three sentences each: what it is, the one fact about it that the connections below depend on, and where it's used here. Don't teach or quiz them.
+5. **Connections.** Put most of the work here. Where it fits, order them along one real event, such as one machine starting, so each connection leads to the next. For each one, name the concepts that meet, say what one does to the other, and what follows from it. Where two systems choose differently at the same spot, say what each choice costs.
+6. **Pick.** Ask the person to say what they already know, or to name the concept or connection to go deeper on. Say which one you'd take first, and why.
 
 Name concepts with nouns, not questions. Leave out any word you haven't listed or explained.
 
@@ -53,6 +54,6 @@ Answer from the record, not the code. Read the commits and PR discussions that i
 
 ## Every mode
 
-Write through `plain-writing`. Concrete mechanisms, not metaphors. No "this is the key part", no framing labels.
+Write through `plain-writing`, in full sentences. Use a table only for facts that make sense one cell at a time, such as prices or sizes, never for an explanation. Concrete mechanisms, not metaphors. No "this is the key part", no framing labels.
 
 **Reply:** the explanation itself, never a report about it.
