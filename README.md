@@ -2,14 +2,15 @@
 
 My agent skills, in the open [Agent Skills](https://agentskills.io) format: one folder per skill with a `SKILL.md`. Any model and any harness that reads that format can use them.
 
-jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). It keeps what makes pstack good: proof by running code, the smallest change, root causes, and findings verified by a run. It folds about 60 skills and playbooks into eight I type, and it names no model or harness. See [NOTICE.md](NOTICE.md).
+jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). It keeps what makes pstack good: proof by running code, the smallest change, root causes, and findings verified by a run. It folds about 60 skills and playbooks into nine I type, and it names no model or harness. See [NOTICE.md](NOTICE.md).
 
 ## The skills I type
 
 | Skill | When |
 |---|---|
 | `sharpen` | Before starting: restate the goal, deepen the prompt, learn the expert words. |
-| `explain` | Understanding code: how it works, why it is that way, or a lesson built on one worked example, with real code and visuals. |
+| `explain` | Understanding code: how it works, why it is that way, or one example followed through it, with real code and visuals. |
+| `teach` | Learning a topic from zero: one concept and one question per message. |
 | `catchup` | Coming back: this chat, across chats, resuming an agent, a plain restatement, or everything in flight. |
 | `stress-test` | Before it ships: adversaries try to break it, the one fact it is safe because of gets proven, and a model checker proves races and invariants. |
 | `ship` | Getting it merged: open the PR, drive reviews and CI, land a verified stack. |
