@@ -108,7 +108,7 @@ Open `workflows/<name>.md`.
 | Drive to a finish line unattended, or run a queue of PRs | `autopilot` |
 | Stop cleanly so someone can resume | `pause` |
 | A multi-PR plan, or work no workflow fits | `big-plan` |
-| Free disk: worktrees, simulators, caches | `cleanup` |
+| Clean up temp folders, or free disk: worktrees, simulators, caches | `cleanup` |
 
 Shipping, babysitting and merging PRs live in `ship`. Resuming another agent's work lives in `catchup`.
 

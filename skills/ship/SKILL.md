@@ -64,6 +64,7 @@ Say the mode in your first line.
 4. Read the PR back to confirm it shows merged into trunk. A queued or auto-merge request is not a merge. If it leaves the queue, find out why before you change anything.
 5. After each merge, retarget the next PR in the stack to trunk, move its patch onto the merge result, push it as in drive step 2, and drive it to merge-ready again.
 6. When a merge rides a release train or deploy step a person presses, say which one and give the link when it is ready. Merging never covers that press.
+7. When that was the feature's last PR, clean its notes or temp folder while you still know what each file was for. Move the screenshots, recordings and logs to the Trash, along with dumps, clones and old drafts nobody needs. Keep the plans, decisions, roster and reports, and whatever they link to. If `~/.agents/bin/temp-clean` exists, use it: `temp-clean <folder> [dead paths in it]`. It takes the screenshots, recordings and logs by itself, so name only the rest.
 
 ## careful
 
@@ -72,11 +73,11 @@ ship, plus an independent verdict before each merge.
 1. Each PR needs a verdict from an agent that did not write it: it ran the change the way a user would, parent against head, and posted PASS, PASS+NOTES or FAIL. Green CI and a bot approval are not verdicts.
 2. Land only the verified run starting at the bottom. Walk up from the lowest unmerged PR and stop at the first one without a passing verdict.
 3. Before trusting an older verdict, compare `git patch-id` at the verdict's head with the current head. If the patch changed beyond tests, docs or lint config, verify again.
-4. Merge as in ship, steps 3 to 6. Leave the stack alone while it lands.
+4. Merge as in ship, steps 3 to 7. Leave the stack alone while it lands.
 5. Stop at the top of the verified run. Extending it needs new verdicts.
 
 ## Cedar repos
 
 When the repo's GitHub owner is `Cedar-AI-Agent` and the team's `land-it` skill is installed, open the PR here, then hand drive to `land-it` in review-only mode and merge here. Without `land-it`, use drive above.
 
-**Reply:** each PR with a descriptive link, its state, who approved it, what merged and how you confirmed it, and what is left for the user, such as a deploy to press.
+**Reply:** each PR with a descriptive link, its state, who approved it, what merged and how you confirmed it, what you cleaned up, and what is left for the user, such as a deploy to press.

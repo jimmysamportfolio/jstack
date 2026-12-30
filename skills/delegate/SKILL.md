@@ -73,4 +73,4 @@ A row parked on the user keeps what it waits on in its state ("waits on the user
 
 - When a PR merges or closes, remove its worktree if nothing is uncommitted and every commit is pushed. Otherwise ask.
 - Top-level child threads started before this rule finish as they are. They report with `t3_thread_send`, so give each a stall timer. Settle each one when its PR lands.
-- When the feature ships, settle the orchestrator.
+- When the feature ships, clean its notes folder (`ship`, step 7 of its ship mode), then settle the orchestrator.
