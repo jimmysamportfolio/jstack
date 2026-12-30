@@ -9,7 +9,7 @@ jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pst
 | Skill | When |
 |---|---|
 | `grill` | Before big work: agree on what you get, what it costs and the decisions only you can make. |
-| `explain` | Understanding code: how it works, why it is that way, or a plain lesson. |
+| `explain` | Understanding: a big topic broken down into concepts and how they connect, how code works, or why it is that way. |
 | `catchup` | Coming back: this chat, across chats, resuming an agent, a plain restatement, or everything in flight. |
 | `stress-test` | Before it ships: adversaries try to break it, the one fact it is safe because of gets proven, and a model checker proves races and invariants. |
 | `ship` | Getting it merged: open the PR, drive reviews and CI, land a verified stack. |
@@ -21,7 +21,7 @@ jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pst
 
 ## Layout
 
-- `skills/jstack/`: the main skill. An agent opens one `workflows/` file per task, and that file carries the principles for its kind of work. `principles/` holds the one source copy of each. Edit it there, then run `scripts/build-principles`.
+- `skills/jstack/`: the main skill. An agent opens one `workflows/` file per task, and that file carries the principles and the short helper skills for its kind of work. `principles/` holds the one source copy of each. Edit it there, then run `scripts/build-principles`.
 - `skills/<name>/`: the typed skills and helper skills.
 - `skills/impeccable`, `find-skills`, `socratic-tutor`: mirrored from `~/.agents/skills` by `scripts/sync.sh`.
 - `.agents/skills`: a link to `skills/`, the path agents scan in a repo.
@@ -37,7 +37,7 @@ The three mirrored skills keep `~/.agents/skills` as their source. A launchd job
 
 `scripts/check-agnostic.sh` fails when a jstack skill names a model, a reasoning level, a subagent type or a harness. Only `delegate` and `automate` may name T3 tools.
 
-`scripts/build-principles --check` fails when a workflow's copy of a principle is stale, or when a principle has no workflow or moment.
+`scripts/build-principles --check` fails when a workflow's copy of a principle or a helper skill is stale, or when a principle has no workflow or moment.
 
 `scripts/test-check-words` tests the `glossary` skill's check on throwaway repos.
 

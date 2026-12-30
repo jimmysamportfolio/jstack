@@ -15,21 +15,21 @@ The scope is what the user names. Otherwise it is the branch diff from its merge
 
 ## attack
 
-Start three adversary subagents in parallel, each in its own worktree with the scope's uncommitted changes copied in. Different models catch different bugs, so use different models when the user's rules give you a choice. Without subagents, run three passes yourself, each with a different angle: inputs, state and timing, and callers. Give each the scope, the intent, and this brief:
+Start adversary subagents in parallel, as many as the risk deserves, each in its own worktree with the scope's uncommitted changes copied in. Give each its own angle, such as inputs, state and timing, or callers. Without subagents, take the angles one at a time yourself. Give each the scope, the intent, and this brief:
 
 > Break this change. Prove each finding with a run against the real code: a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run, including style, naming and risks that need a future change to matter. No findings is a valid result.
 
-Rerun every finding's command yourself. Keep it when the output shows a failure that breaks the intent. Drop the rest. Merge findings that share a root cause. Keep every verified finding from every adversary.
+Rerun every finding's command yourself. Keep it when the output shows a failure that breaks the intent. Drop the rest. Merge findings that share a root cause.
 
 ## blast radius
 
 Listing callers is not the job. The job is the breakage grep won't show.
 
 1. Read the change, including what it now does differently that the diff doesn't spell out.
-2. Find the one fact it is safe because of, such as "this call only drops cache entries that are already dead". If it holds, most risky cases clear at once. Spend your time here.
+2. Find the fact or two it is safe because of, such as "this call only drops cache entries that are already dead". If it holds, most risky cases clear at once. Spend your time here.
 3. Look where grep stops: the library's own source at its pinned version and any local patch, when things run (microtasks, teardown), JSON an API returns, a database column, a wire format, a feature flag, code three hops downstream.
 4. Give each risk a real chance and a real cost. Cite a real `file:line`. Never invent a caller or an API.
-5. Prove the one fact by a script or test that runs the real code. Say how far you got: you said so, you pointed at the line, you showed the bad case can't happen, you ran it, or you reproduced it in the running app.
+5. Prove the fact by a script or test that runs the real code. Say how far you got: you said so, you pointed at the line, you showed the bad case can't happen, you ran it, or you reproduced it in the running app.
 
 ## prove
 
@@ -37,12 +37,6 @@ Tests check the cases someone thought of. Prove checks every case in a stated sc
 
 ## Report
 
-- **Intent.** The restatement.
-- **Findings.** Each verified finding with its command, its output, how it breaks the intent, and who found it. Say "no verified findings" when none survive.
-- **The safety fact.** The fact, how far you proved it, and the proof. Write "unproven" if you couldn't.
-- **Proof.** Only when prove ran: the property, the bounds, the result, any counterexample as steps, and the rerun command.
-- **Risks and cleared.** Each risk with `file:line`, likelihood, cost and how to check. Then what you checked and why it's fine.
-- **Dropped.** For each adversary, how many findings were dropped and why.
-- **Before you merge.** The cheapest test or repro that catches the real bug, including scripts you wrote.
+Lead with the verified findings, worst first, each with its command, its output and how it breaks the intent, or say "no verified findings". Name one you couldn't reproduce if it could still be real, such as a race. Then give the safety fact and how far you proved it, or "unproven" if you couldn't. After that, whatever helps the user decide: the risks with `file:line` and how likely each is, what you checked and why it's fine, and the cheapest test that would catch the real bug. After prove, add the property, the bounds, any counterexample as steps, and the rerun command.
 
 Write through `plain-writing` and strip anything private before it goes public.

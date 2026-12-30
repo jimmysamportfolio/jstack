@@ -1,21 +1,20 @@
 # Review bot triage
 
-Don't ignore review bots by default, and don't treat every comment as a required change.
-
 ## Verdicts
 
 - **Fix.** A plausible correctness, security, privacy, data loss, auth, billing, migration, idempotency, race or shipped-behavior issue. Fix it in the lowest PR that owns the code, reply with the commit, resolve the thread.
-- **Dismiss.** A known low-risk noisy pattern below, and the current code proves no change is needed. Reply with the disproof and resolve.
-- **Ask.** Novel, high severity, security or data related, or ambiguous. Ask the user.
+- **Dismiss.** A run or the current code proves that no change is needed. The noisy patterns below are the usual ones. Reply with the disproof and resolve.
+- **Ask.** A product call, or a security, auth, billing, data or migration finding whose fix isn't clearly right.
 
-When in doubt, ask. Skipping a noisy style comment is cheap. Skipping a real data bug is not.
+When in doubt, run something that settles it. Ask the user when a run can't.
 
-## Always ask, never auto-dismiss
+## Never dismiss alone
+
+Fix these or ask. Don't close one on your own judgment that it's noise.
 
 - Security, privacy, auth, billing, data retention and permission findings.
 - High severity findings.
 - Migration, schema, idempotency, concurrency and cross-system findings.
-- A small suggested fix that clearly lowers risk without changing intent.
 
 ## Known noisy patterns
 
@@ -26,13 +25,9 @@ When in doubt, ask. Skipping a noisy style comment is cheap. Skipping a real dat
 - **Owner's declared follow-up.** The owner says it is a known follow-up, the PR doesn't make it worse, and it isn't high risk. Not without owner input.
 - **Self-withdrawn.** The comment or a later bot reply withdraws the finding, and you can check the rule locally.
 
-## Patterns that are usually real
+## Check these by hand
 
 - **Hand-rolled native browser behavior.** When a diff replaces native behavior (sticky, scroll targeting, hit testing) with a manual version, bot findings about event forwarding, masks and state timing have been real almost every time. Default to fix.
 - **Contract test drift.** When a test pins doc text and the bot says they disagree, run the test on the PR head. Red confirms it. Green is your disproof.
 - **Stale security finding.** A "missing check" finding while the exact check runs before the side effect at the head, typically added by a later commit. Verify the check covers the principal in question before dismissing.
 - **Narrow error condition.** A request to widen a narrow error condition (a specific errno or status) into a catch-all. Keep it narrow when the narrowness separates "dependency missing" from "operation failed". Widen it only for a missed case in the same category.
-
-## Learning a new pattern
-
-Add it here with: when to dismiss, when not to, the signal that identifies it, and a source PR. Call it a candidate until several PRs confirm it.

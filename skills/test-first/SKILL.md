@@ -11,7 +11,7 @@ user-invocable: false
 3. Write the smallest test that would have caught the bug. It encodes intended behavior, not the current implementation (jstack's `test-behavior`).
 4. Run it before fixing. Confirm it fails for the right reason.
 5. Make the smallest fix that satisfies the intended behavior.
-6. Rerun it and confirm it passes. Commit the test before the fix.
+6. Rerun it and confirm it passes.
 
 No new test beats a bad test: one that mostly tests mocks, encodes implementation details, depends on timing or global state, or would be deleted right after. Never change a test to match a wrong implementation, and never weaken an assertion without a clear reason.
 
