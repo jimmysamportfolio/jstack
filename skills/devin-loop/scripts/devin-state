@@ -141,7 +141,7 @@ def report(repo, n, pr):
               f"{'yes' if t['replied'] else 'no'},{t['title']}")
     nxt = {
         "approved": "done: answer any other open threads, then report merge-ready",
-        "findings": "triage each open thread, fix or answer with evidence, resolve, push, then run again with --wait",
+        "findings": "fix or reject each open thread, push, reply with evidence, resolve, then run again with --wait",
         "escalated": "stop: Devin wants a person for the risk above; no code change will flip it",
         "clean": "done: no open findings on a reviewed head; a required approval still needs a person",
         "skipped": "comment /devin review once on this head, then run again with --wait",
