@@ -9,7 +9,7 @@ jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pst
 | Skill | When |
 |---|---|
 | `sharpen` | Before starting: restate the goal, deepen the prompt, learn the expert words. |
-| `explain` | Understanding code: how it works, why it is that way, or a plain lesson. |
+| `explain` | Understanding code: how it works, why it is that way, or a lesson that follows one example through the real code. |
 | `catchup` | Coming back: this chat, across chats, resuming an agent, a plain restatement, or everything in flight. |
 | `stress-test` | Before it ships: adversaries try to break it, the one fact it is safe because of gets proven, and a model checker proves races and invariants. |
 | `ship` | Getting it merged: open the PR, drive reviews and CI, land a verified stack. |
