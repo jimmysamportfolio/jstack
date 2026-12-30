@@ -23,23 +23,23 @@ Not in prose: instance
 
 ## What goes in
 
-- What the thing is, in one or two sentences. How it works, commands and decisions go elsewhere.
+- What the thing is, kept short. How it works, commands and decisions go elsewhere.
 - Only this project's words. "Timeout" and "retry" don't belong.
 - `Not` lists words that new names in the code may not use. Before you add one, run the check with `--all` and see how much it hits. An everyday code word such as `type` or `state` goes under `Not in prose`, which nothing checks.
 - Cut a word when the project stops using it.
 
 ## Check
 
-`scripts/check-words <repo>` fails on a name declared in a line you added that uses a `Not` word of an approved entry, and on an entry that is too long or has no `(Approved <date>)` or `(Proposed)`. Rename what it finds. Never edit the list to make it pass.
+`scripts/check-words <repo>` fails on a name declared in a line you added that uses a `Not` word of an approved entry, and on an entry with no `(Approved <date>)` or `(Proposed)`. Rename what it finds. Never edit the list to make it pass.
 
 ## learn
 
 Teach the expert words for what the user is building, from their own files, code and description, not a summary.
 
-If the description could name more than one problem, first list the two or three it could be, each with the term that names it and the sign that tells it apart. Then teach the words for the most likely one and say why.
+If the description could name more than one problem, first list what it could be, each with the term that names it and the sign that tells it apart. Then teach the words for the most likely one and say why.
 
-1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each: the word, its meaning in one plain sentence, the part of their description it names, one real project or paper that uses it that way with a link, and what it lets them ask an agent for.
-2. Pick two or three neighboring fields that solved the same shape of problem under other names. Say what carries over, where the analogy breaks, and which terms come back.
+1. Give the terms that would change what gets built, biggest first. Say what each means in plain words, which part of their description it names and what it lets them ask an agent for, with a link to a real use.
+2. If another field solved the same problem under other names, say what carries over and where it breaks down.
 3. Name what they didn't mention but should care about.
 4. Rewrite their description with the new words.
 
