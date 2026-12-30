@@ -1,13 +1,41 @@
 ---
 name: explain
-description: Explain code or a system so a person understands it, with real code, visuals and worked examples. "how" walks the functions in the order they run, "why" reads commits and PR threads for the reasons, "walk" follows one example with real values from start to finish. Use for "how does X work", "where should this live", "why is X like this", "why did we pick Y", "walk me through X", or "help me understand this change". To learn the concepts behind the code from zero, use "teach".
+description: Explain a system, a topic or code so a person understands it. A big system, several systems or a topic to learn gets broken down into concepts, sub-concepts and fundamentals, with how they connect, and the person picks where to go deeper. Code questions get "how" (what runs, in order) or "why" (commits and PR threads). Use for "explain X", "teach me X", "how do X, Y and Z work", "how does X work", "where should this live", "why is X like this", "why did we pick Y", "I'm lost", or "help me understand this change".
 ---
 
 # Explain
 
-The goal is understanding, not a change. Pick the mode from the question. "How" questions about runtime or placement get how. Questions about reasons, regressions or where a number came from get why. "Walk me through X" or "help me understand this change" gets walk. "Teach me", "I'm lost", or a person who doesn't know the concepts behind the code gets the `teach` skill instead.
+The goal is understanding, not a change. Pick the mode from the question:
+
+| The question is about | Mode |
+|---|---|
+| A big system, several systems, or a topic to learn | break down |
+| One concept, or one example followed through the code | go deeper |
+| What code does at runtime, or where something lives | how |
+| Reasons, regressions, or where a number came from | why |
 
 Mix real code, visuals and worked examples, whichever makes each point clearest. Keep all three concrete, with the real names and values.
+
+Open the lines that do the thing now, even if you read them earlier, and link them in the answer. A README, a code comment or your own notes can be wrong. For a closed product, say where each claim comes from.
+
+## break down
+
+1. **Start.** Say in two or three sentences what the things have in common and which problem they solve.
+2. **Concepts.** List the parts by name, each with its sub-concepts and one plain line on what it does. Put each one after the ones it's built from. Once a concept is explained, use it as one block. When several systems are built on the same thing, explain that thing once, then show only what each system adds around it.
+3. **Fundamentals.** List what the concepts rest on, such as memory or threads: what it is, and where it's used here. Don't teach or quiz them. The person may know them, and can ask.
+4. **Connections.** Put most of the work here. For each one, name the concepts that meet, say what one does to the other, and what follows from it. Use real names, numbers or lines of code. Where two systems choose differently at the same spot, say what each choice costs.
+5. **Pick.** Ask the person to say what they already know, or to name the concept or connection to go deeper on.
+
+Name concepts with nouns, not questions. Leave out any word you haven't listed or explained.
+
+## go deeper
+
+1. Take one concept or connection. Say which problem it solves. Explain it from what the person has said they know, and go down to the fundamentals where they haven't.
+2. Show it in one example with real values: code they can run, a visual, or both. Run it and paste what it printed, if the run changes nothing outside a scratch folder. Label a value you made up.
+3. For code, follow the example from the first line that runs to the result. Show the functions in that order, copied from the real source, each with its path and line. Cut only lines that don't matter here, and mark each cut.
+4. End with how it connects back to the breakdown, and what is next to it.
+5. If they're lost, a concept is missing below this one. Add it to the breakdown and explain it first.
+6. When they want to test themselves, ask about a connection, one question at a time, and wait for the answer. For a full course with levels and review, use `socratic-tutor`.
 
 ## how
 
@@ -19,19 +47,10 @@ Present the result with light edits. Don't rewrite it.
 
 ## why
 
-Answer from the record, not the code. Read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, with links. Mark your own inferences as inferences. Say what the record does not answer.
+Answer from the record, not the code. Read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, with links. Mark your own inferences as inferences. Keep the authors' confidence words intact, because their hedges are findings. Say what the record does not answer.
 
-## walk
+## Every mode
 
-1. Decide the few things the person should walk away with, from why they're asking (about to change it, reviewing it, debugging it, new to it) and what they already know. Read both from the conversation. Put the depth where their question is.
-2. List the concepts the code needs that the person may not know. If there are more than two or three, use `teach` first. Otherwise explain each one at the first line that uses it.
-3. Open the lines that do the thing now, even if you read them earlier, and link them in the answer. A README, a code comment or your own notes can be wrong. Before you correct an earlier answer, check every path through the code. Then run how and why in parallel and combine them. For a small change one may be enough. Keep why's confidence words intact. Its hedges are findings.
-4. Say in two or three sentences what the thing is and which problem it solves. Then pick one example with real values, such as one request, and follow it from the first line that runs to the result. Go deep on that path instead of thin on all of them, and name the next path at the end.
-5. Show the path first: the functions it goes through, each with its file, its line and what crosses to the next program. Then show the functions in that order, copied from the real source. Cut only lines that don't matter here, and mark each cut. Put your notes at the lines they explain, with this example's values.
-6. Show real output. Run the code, the test or the command and paste what it printed, if the run changes nothing outside a scratch folder. Otherwise write the smallest program that does the same, run it there, and show both. Label a value you made up.
-7. Compare designs at the line where they part ways, by showing the function each one has there. For a closed product, show the open code it builds on, and say so.
-8. No "this is the key part", no framing labels.
-
-Write through `plain-writing`. Concrete mechanisms, not metaphors.
+Write through `plain-writing`. Concrete mechanisms, not metaphors. No "this is the key part", no framing labels.
 
 **Reply:** the explanation itself, never a report about it.

@@ -52,8 +52,7 @@ In your final report, name each principle that changed a decision and what it ch
 | Reporting any number you measured | `measure` |
 | Editing `.ts` or `.tsx` | `typescript` |
 | The repo has no scripted way to drive the real app, or its map is stale | `verify-app` |
-| "How does X work", "why is X like this" | `explain` |
-| "Teach me X", "I'm lost", or an explanation that assumed too much | `teach` |
+| "Explain X", "teach me X", "how does X work", "why is X like this", "I'm lost" | `explain` |
 | Review a change, "what could this break", or prove a state machine, race, retry or invariant can't go wrong | `stress-test` |
 | Open, drive or merge a PR (`careful` mode for risky ones) | `ship` |
 | Catch the user up, or resume someone's work | `catchup` |
