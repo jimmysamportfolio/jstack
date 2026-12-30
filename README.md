@@ -21,7 +21,7 @@ jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pst
 
 ## Layout
 
-- `skills/jstack/`: the main skill. An agent opens one `workflows/` file per task, and that file carries the principles for its kind of work. `principles/` holds the one source copy of each. Edit it there, then run `scripts/build-principles`.
+- `skills/jstack/`: the main skill. An agent opens one `workflows/` file per task, and that file carries the principles and the short helper skills for its kind of work. `principles/` holds the one source copy of each. Edit it there, then run `scripts/build-principles`.
 - `skills/<name>/`: the typed skills and helper skills.
 - `skills/impeccable`, `find-skills`, `socratic-tutor`: mirrored from `~/.agents/skills` by `scripts/sync.sh`.
 - `.agents/skills`: a link to `skills/`, the path agents scan in a repo.
@@ -37,7 +37,7 @@ The three mirrored skills keep `~/.agents/skills` as their source. A launchd job
 
 `scripts/check-agnostic.sh` fails when a jstack skill names a model, a reasoning level, a subagent type or a harness. Only `delegate` and `automate` may name T3 tools.
 
-`scripts/build-principles --check` fails when a workflow's copy of a principle is stale, or when a principle has no workflow or moment.
+`scripts/build-principles --check` fails when a workflow's copy of a principle or a helper skill is stale, or when a principle has no workflow or moment.
 
 `scripts/test-check-words` tests the `glossary` skill's check on throwaway repos.
 

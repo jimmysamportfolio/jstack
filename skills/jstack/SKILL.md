@@ -11,7 +11,7 @@ Load this skill once per task. Paths below are relative to this file's folder.
 
 1. Pick the workflow from the index below and open its file before you edit any code. Large, cross-cutting or unattended work, or a task no workflow fits, uses `workflows/big-plan.md`.
 2. Open your first message with the goal and the smallest change that meets it, in two lines, then the workflow you picked and its steps as a checklist. If your harness can track tasks, track the steps there too. Then proceed. Open every subagent brief, PR `## Why` and final report with the goal.
-3. When a workflow step names a helper skill, load it at that step. The steps are the bar, not suggestions.
+3. The short helper skills are already in the workflow file. When a step names another one, load it at that step. The steps are the bar, not suggestions.
 4. Apply the principles at the end of the workflow file as you reach each step.
 
 ## Rules that always hold
