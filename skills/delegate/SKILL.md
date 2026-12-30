@@ -25,7 +25,7 @@ The brief is all the agent knows, and it starts in your folder, not the repo's. 
 
 - First line: `Load the jstack skill with your skill tool and follow its "Working as a delegate" section before anything else. If you have no skill tool or it cannot load jstack, read <absolute path to the jstack SKILL.md>.`
 - **Where.** The repo, ticket, branch and the checkout's absolute path. "Start every command with `cd <checkout> &&`, and read its agent instruction files first. Before editing, state the checkout, the branch and the PR."
-- **The job.** The goal, what's decided, file paths with line numbers, what to build, and what done means.
+- **The job.** About one readable PR of work (`ship`). The goal, what's decided, file paths with line numbers, what to build, and what done means.
 - **How to work.** The project's rules, how to verify end to end on real data, kill processes by PID only, never merge, push and open the PR ready. With no remote, commit on the branch. The orchestrator then merges it when the user asks.
 - **Checkpoints.** Commit and push each finished unit before starting the next. Log each decision in the file you name, per jstack's `references/decision-log.md`.
 - **Report.** The final message: PR link if there is one, head SHA, check and review state, and any question with options and a recommendation.

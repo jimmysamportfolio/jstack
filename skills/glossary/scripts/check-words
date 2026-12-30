@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Check a repo's new names against its glossary. Prints nothing when the repo has no glossary.
+
+  check-words [repo]           names declared in lines added since the last commit
+  check-words --all [repo]     every tracked file
+  check-words --print [repo]   the words themselves
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import NamedTuple
+
+CODE = (".rs", ".go", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".py", ".sql", ".rb", ".java", ".kt", ".swift")
+ENTRY = re.compile(r"^\*\*([^*\n]+)\*\*:\s*(.+?)(?=^\*\*[^*\n]+\*\*:|^#|\Z)", re.S | re.M)
+STATUS = re.compile(r"\((Approved \d{4}-\d{2}-\d{2}|Proposed)\)")
+QUOTED = re.compile(r'"[^"\n]*"|\'[^\'\n]*\'|`[^`\n]*`')
+COMMENT = re.compile(r"//.*|(?:^|\s)(?:#|--)\s.*")
+DECLARED = re.compile(
+    r"\b(?:fn|struct|enum|trait|type|mod|const|static|class|interface|function|def|var|val|let(?:\s+mut)?"
+    r"|func(?:\s*\([^)]*\))?|create\s+table(?:\s+if\s+not\s+exists)?)\s+([A-Za-z_]\w*)", re.I)
+
+
+class Entry(NamedTuple):
+    word: str
+    meaning: str
+    ruled_out: list
+
+
+def git(repo, *args):
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, errors="replace").stdout
+
+
+def find_list(repo):
+    path = repo / "GLOSSARY.md"
+    if path.is_file():
+        return path.name, path.read_text()
+    readme = repo / "README.md"
+    section = re.search(r"^## Words\n(.*?)(?=^## |\Z)", readme.read_text(), re.S | re.M) if readme.is_file() else None
+    return ("README.md", section.group(1)) if section else (None, "")
+
+
+def singular(word):
+    for ending, one in (("ies", "y"), ("xes", "x"), ("ches", "ch"), ("shes", "sh"), ("sses", "ss"), ("ss", "ss"), ("s", "")):
+        if word.endswith(ending):
+            return word[:-len(ending)] + one
+    return word
+
+
+def split(name):
+    parts = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", name).replace("_", " ").replace("-", " ").lower().split()
+    return [singular(p) for p in parts]
+
+
+def entries_and_problems(text):
+    entries, problems = [], []
+    for match in ENTRY.finditer(text):
+        word, lines = match.group(1).strip(), match.group(2).strip().splitlines()
+        meaning = " ".join(l.strip() for l in lines if not l.startswith("Not"))
+        status = STATUS.search(meaning)
+        ruled_out = [w.strip() for l in lines if l.startswith("Not:") for w in l[4:].split(",") if w.strip()]
+        if not status:
+            problems.append(f"{word}: add (Approved <date>) once the user approves it, or (Proposed)")
+        if len(re.findall(r"[.!?](?=\s|$)", STATUS.sub("", meaning))) > 2:
+            problems.append(f"{word}: say what it is in one or two sentences")
+        approved = status and status.group(1) != "Proposed"
+        entries.append(Entry(word, meaning, ruled_out if approved else []))
+    return entries, problems
+
+
+def added_lines(repo):
+    head = git(repo, "rev-parse", "-q", "--verify", "HEAD").strip() or git(repo, "hash-object", "-t", "tree", "/dev/null").strip()
+    path, number = "", 0
+    for line in git(repo, "diff", head, "--unified=0", "--no-color", "--no-ext-diff").splitlines():
+        if line.startswith("+++ "):
+            path = line[6:]
+        elif line.startswith("@@"):
+            number = int(re.search(r"\+(\d+)", line).group(1))
+        elif line.startswith("+"):
+            yield path, number, line[1:]
+            number += 1
+    yield from whole_files(repo, git(repo, "ls-files", "--others", "--exclude-standard"))
+
+
+def whole_files(repo, names):
+    for name in names.splitlines():
+        if name.endswith(CODE) and (repo / name).is_file():
+            for number, line in enumerate((repo / name).read_text(errors="replace").splitlines(), 1):
+                yield name, number, line
+
+
+def main():
+    flags = [a for a in sys.argv[1:] if a.startswith("--")]
+    repo = Path(next((a for a in sys.argv[1:] if not a.startswith("--")), "."))
+    source, text = find_list(repo)
+    if not source:
+        return 0
+    entries, problems = entries_and_problems(text)
+    if "--print" in flags:
+        for entry in entries:
+            print(f"{entry.word}: {entry.meaning}" + (f" Not: {', '.join(entry.ruled_out)}." if entry.ruled_out else ""))
+        return 0
+    banned = [(split(w), w, entry.word) for entry in entries for w in entry.ruled_out]
+    lines = whole_files(repo, git(repo, "ls-files")) if "--all" in flags else added_lines(repo)
+    for path, number, line in lines:
+        if not path.endswith(CODE):
+            continue
+        for name in DECLARED.findall(COMMENT.sub("", QUOTED.sub("", line))):
+            parts = split(name)
+            for needle, ruled_out, word in banned:
+                if any(parts[i:i + len(needle)] == needle for i in range(len(parts))):
+                    problems.append(f'{path}:{number} {name} uses "{ruled_out}". {source} calls that {word}.')
+    for problem in problems[:20]:
+        print(problem)
+    if len(problems) > 20:
+        print(f"and {len(problems) - 20} more")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

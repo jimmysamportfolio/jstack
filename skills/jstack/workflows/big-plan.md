@@ -6,11 +6,11 @@ For large, cross-cutting or unattended work, a multi-PR change, or anything no o
 
 1. If the change is one or two files with an obvious approach, skip the plan. Say so and use the fitting workflow.
 2. State done as a falsifiable predicate, the scope in rough units with the blockers you found, and the rigor level. One-way doors and wide blast radius get more gates and artifacts.
-3. Settle open questions by prototype (`prototype.md`). Ask the user only about product or preference calls no run can settle.
+3. Agree on the job with the user through `grill`, before you start any agent. Settle the questions a run can answer by prototype (`prototype.md`).
 
 ## Design
 
-- Split into small units that land on their own. Riskiest unknown first. Scaffold and checks before features.
+- Split into small units that land on their own, each about one readable PR (`ship`). Riskiest unknown first. Scaffold and checks before features.
 - Build the check before the work, with a baseline from before the change, so each result reads "old value, new value".
 - One-way design decisions get `design-first`, with its bakeoff when contested. Mechanical work with a settled shape does not.
 - Fan out only across real seams, each worker in its own worktree (`separate-shared-state`). Script what a script can do before you fan out (`build-the-tool`).
