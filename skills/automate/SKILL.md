@@ -7,7 +7,7 @@ description: Turn "every morning", "every hour", "when a PR opens" or "when X ha
 
 ## 1. Capture the job
 
-You need three things: what starts it (a time, an interval, an event), what it does, and what outcome the user wants (a message, a PR, a file, a fix). Ask one short question only for what the request doesn't say. Look up what you can first: the repo with `gh repo view`, channels and projects through the connected tools.
+You need three things: what starts it (a time, an interval, an event), what it does, and what outcome the user wants (a message, a PR, a file, a fix). Look up what you can: the repo with `gh repo view`, channels and projects through the connected tools. Ask for the rest at once.
 
 ## 2. Pick the runner
 
@@ -18,7 +18,7 @@ You need three things: what starts it (a time, an interval, an event), what it d
 | GitHub Action | A repo check with no agent judgment. | Scoped to one repo. |
 | launchd | A plain script on the Mac, no agent. | Mac only. |
 
-Say which runner you picked and why in one line.
+Tell the user the limit that comes with your pick, such as the Mac having to be on.
 
 ## 3. Write the job prompt
 
@@ -35,14 +35,13 @@ Outside T3, with no scheduler tool, offer the GitHub Action or launchd runner, o
 
 ## 5. Prove it once
 
-Fire it now and check the outcome landed: `run_scheduled_task_now` for T3 (success means started, so read the run's thread for the result), a manual dispatch for a GitHub Action (`gh workflow run`), `launchctl kickstart` for launchd, a manual run for a cloud agent. Fix and fire again until one run produces the outcome.
+Fire it now and check the outcome landed: `run_scheduled_task_now` for T3 (success means started, so read the run's thread for the result), a manual dispatch for a GitHub Action (`gh workflow run`), `launchctl kickstart` for launchd, a manual run for a cloud agent. Every firing has the job's real effect, so aim it somewhere harmless when the job messages people, spends money or deletes things.
 
 ## 6. Hand it over
 
-Tell the user, with exact commands or tool calls:
+Tell the user what it does, when it next runs, and the exact command or tool call to see, pause and delete it:
 
-- what it does and when it next runs
-- how to see runs: the T3 thread, the Actions tab, the log file
-- how to pause: `schedule_task` with the `scheduledTaskId` and `enabled: false`, disabling the workflow, or `launchctl bootout`
-- how to delete: `delete_scheduled_task`, removing the workflow file, or removing the plist
+- see runs: the T3 thread, the Actions tab, the log file
+- pause: `schedule_task` with the `scheduledTaskId` and `enabled: false`, disabling the workflow, or `launchctl bootout`
+- delete: `delete_scheduled_task`, removing the workflow file, or removing the plist
 - `list_scheduled_tasks` lists every T3 job in the project

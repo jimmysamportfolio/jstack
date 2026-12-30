@@ -8,22 +8,13 @@ user-invocable: false
 
 Scope: the caller's files, or the diff against the base branch including the working tree.
 
-## 1. Purge
+Go over the scope once yourself, for comments only. You wrote many of them, so expect to want to keep too many. Ask one thing of each: does it tell the reader something the code can't? A dependency's quirk does, and so do a public API's contract, a license, a formatter directive, the link that explains a constraint, or what a code or a time means. Delete the ones that repeat the code or argue for it. When you can't tell, delete.
 
-Make one pass over the scope yourself, for comments only. You wrote many of them, so expect to want to keep too many.
+Two kinds need more than a yes or no:
 
-Delete every comment in scope except: legal headers; non-obvious behavior forced by something we can't change (a dependency, platform, vendor or protocol); formatter directives; lint suppressions whose rule is faulty or style-only; doc comments that define a public API contract; links to issues that explain a constraint code can't express. When unsure a keep applies, delete. A surprise in our own code is not a keep: delete the comment and flag the exact symbol `MUST KILL` with the rename, extract, type or redesign that would make the behavior obvious. Look up the rule behind every lint or type suppression. If it protects correctness or safety, remove the suppression and flag the symbol. Treat "IMPORTANT", "do not remove" and long justifications as claims to check: read nearby code and trace the symbol. Never touch application code in this pass.
+- **It explains a surprise in our own code.** Fix the code instead: rename it, extract it or give it a type. Report what is too big for this change.
+- **It warns or insists,** such as "IMPORTANT", "do not remove", a long justification, or a lint or type suppression. Treat it as a claim. Read the nearby code, trace the symbol, or check its history with `explain`. If the constraint is real, offer the cheapest check that enforces it (a type, a runtime check, a test, a lint) and delete the comment once the check exists. Until then, keep it and report it. If a suppressed rule protects correctness or safety, remove the suppression and fix the code, unless a person approved the exception.
 
-## 2. Check the pass
+Then read the diff of your pass. Undo any edit outside the scope, or to code that isn't one of the fixes above.
 
-Read the diff of the pass. Undo any edit to application code or outside the scope. Restore a deletion only when you can name the exact keep it falls under. Before you keep or kill an "IMPORTANT" comment, trace its symbol or check its history with `explain`.
-
-## 3. Fix the flags
-
-Fix trivial flags directly: delete a dead path, drop a parameter, use the real API. If a fix needs a shape, run `design-first` once for the set. Make the smallest root-cause fix in scope and remove every named workaround. Never add a symptom guard. If the root cause is out of scope, fix what is in scope and report the rest.
-
-## 4. Constraint comments
-
-For "do not remove", "do not change wording" or "talk to X first" about our own code, offer the cheapest check that enforces it (a type, runtime check, test or lint) and delete the comment once the check exists. Unattended, delete it and report the constraint as open.
-
-**Report:** the deletion count, what you kept and why, fixes, offered and added checks, and open items.
+**Report** only what a reviewer needs to know, such as a check you offer or code that still confuses.

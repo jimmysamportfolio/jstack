@@ -61,8 +61,6 @@ def entries_and_problems(text):
         ruled_out = [w.strip() for l in lines if l.startswith("Not:") for w in l[4:].split(",") if w.strip()]
         if not status:
             problems.append(f"{word}: add (Approved <date>) once the user approves it, or (Proposed)")
-        if len(re.findall(r"[.!?](?=\s|$)", STATUS.sub("", meaning))) > 2:
-            problems.append(f"{word}: say what it is in one or two sentences")
         approved = status and status.group(1) != "Proposed"
         entries.append(Entry(word, meaning, ruled_out if approved else []))
     return entries, problems

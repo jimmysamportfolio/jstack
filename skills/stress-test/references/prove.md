@@ -1,6 +1,6 @@
 # Prove
 
-A test checks the cases someone thought of. Formal verification checks every case in a stated scope: every step order in a model, every input up to a bound, or every input. Two modes: create and maintain.
+Two modes: create and maintain.
 
 ## create
 
@@ -14,8 +14,8 @@ A test checks the cases someone thought of. Formal verification checks every cas
    - Readable: the property and the harm in one plain sentence each, and a counterexample as a short list of steps in the code's words.
    - Cheap to rerun: one command, a pinned tool version.
    - Tracked: record which files and functions each check covers and the commit it was last confirmed against.
-4. **Write the project-local verify skill** with frontmatter, the coverage record, the sync commit, the exact command, and how to tell a real bug from a modeling error. For a TLA+ model, draw the states as a Mermaid statechart and give the shortest path to each broken invariant in plain words.
-5. **Prove it.** Follow the new skill on a scratch change that breaks the property. It must catch the break. Drop the scratch change and confirm the check is back where it started.
+4. **Leave a way to rerun it.** If the code will keep changing, write a project-local verify skill with the exact command, the coverage record, the sync commit, and how to tell a real bug from a modeling error. Give the shortest path to each broken invariant in plain words. For a one-off question, the report is enough.
+5. **Prove it.** Run it on a scratch change that breaks the property. It must catch the break. Drop the scratch change and confirm the check is back where it started.
 
 ## maintain
 

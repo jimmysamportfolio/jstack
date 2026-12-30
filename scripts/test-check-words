@@ -66,10 +66,9 @@ class Repo(unittest.TestCase):
         self.write("old.rs", "struct SandboxPool;\nstruct SandboxList;\n")
         self.assertEqual(self.check()[1].count("uses"), 1)
 
-    def test_a_long_or_unmarked_entry_fails(self):
+    def test_an_unmarked_entry_fails_and_a_long_one_passes(self):
         self.write("GLOSSARY.md", "**Copy**: One. Two. Three. (Approved 2026-12-30)\n\n**Save**: a frozen system.\n")
-        self.assertEqual(self.check(), (1, "Copy: say what it is in one or two sentences\n"
-                                           "Save: add (Approved <date>) once the user approves it, or (Proposed)\n"))
+        self.assertEqual(self.check(), (1, "Save: add (Approved <date>) once the user approves it, or (Proposed)\n"))
 
     def test_words_can_live_in_the_readme(self):
         (self.root / "GLOSSARY.md").unlink()

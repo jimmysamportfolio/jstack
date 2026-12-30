@@ -6,7 +6,7 @@ user-invocable: false
 
 # TypeScript
 
-Apply jstack's `type-discipline` principle first.
+These are defaults. The repo's own lint and types win, and so does the plain version when a rule would cost more than the bug it prevents.
 
 | Rule | Summary |
 |---|---|
@@ -22,7 +22,5 @@ Apply jstack's `type-discipline` principle first.
 | Exhaustiveness | `const _exhaustive: never = x;` in default arms. |
 | `satisfies` over `as` | Validates without widening literals. |
 | Parse at the boundary | Parse incoming data into a named domain type. `Record<string, unknown>` stops at that parse. |
-| Derived types | Reach for `Pick`, `Omit`, `Parameters`, `ReturnType`, `Awaited` and `typeof` before a new interface. |
-| Object arguments | Pass objects, not positional args, except on hot paths. |
-| Real tests | Don't mock what you can run. Verify UI in a running build. |
-| Structured logs | A structured logger with an id to debug from. No `console.log` in shipped code. |
+| Derived types | Derive a type from its owner when the two must change together. |
+| Object arguments | Pass an object when a call could mix up its arguments. |
