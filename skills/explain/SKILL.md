@@ -22,20 +22,22 @@ Open the lines that do the thing now, even if you read them earlier, and link th
 
 1. **Start.** Say in two or three sentences what the things have in common and which problem they solve.
 2. **Concepts.** List the parts by name, each with its sub-concepts and one plain line on what it does. Put each one after the ones it's built from. Once a concept is explained, use it as one block. When several systems are built on the same thing, explain that thing once, then show only what each system adds around it.
-3. **Fundamentals.** List what the concepts rest on, such as memory or threads: what it is, and where it's used here. Don't teach or quiz them. The person may know them, and can ask.
-4. **Connections.** Put most of the work here. For each one, name the concepts that meet, say what one does to the other, and what follows from it. Use real names, numbers or lines of code. Where two systems choose differently at the same spot, say what each choice costs.
-5. **Pick.** Ask the person to say what they already know, or to name the concept or connection to go deeper on.
+3. **Fundamentals.** List what the concepts rest on, such as memory or threads: what it is, the one fact about it that the connections below depend on, and where it's used here. Don't teach or quiz them.
+4. **Connections.** Put most of the work here. Where it fits, order them along one real event, such as one machine starting, so each connection leads to the next. For each one, name the concepts that meet, say what one does to the other, and what follows from it. Where two systems choose differently at the same spot, say what each choice costs.
+5. **Pick.** Ask the person to say what they already know, or to name the concept or connection to go deeper on. Say which one you'd take first, and why.
 
 Name concepts with nouns, not questions. Leave out any word you haven't listed or explained.
+
+Keep the breakdown in the user's notes folder, with what they know and what they went deeper on, so a later session can go on from it.
 
 ## go deeper
 
 1. Take one concept or connection. Say which problem it solves. Explain it from what the person has said they know, and go down to the fundamentals where they haven't.
-2. Show it in one example with real values: code they can run, a visual, or both. Run it and paste what it printed, if the run changes nothing outside a scratch folder. Label a value you made up.
-3. For code, follow the example from the first line that runs to the result. Show the functions in that order, copied from the real source, each with its path and line. Cut only lines that don't matter here, and mark each cut.
+2. Show it in one example with real values. Run it and paste what it printed, if the run changes nothing outside a scratch folder. Label a value you made up.
+3. For code, follow the example from the first line that runs to the result. Show the functions in that order, copied from the real source, each with its path and line. Put your notes at the lines they explain. Cut only lines that don't matter here, and mark each cut.
 4. End with how it connects back to the breakdown, and what is next to it.
-5. If they're lost, a concept is missing below this one. Add it to the breakdown and explain it first.
-6. When they want to test themselves, ask about a connection, one question at a time, and wait for the answer. For a full course with levels and review, use `socratic-tutor`.
+5. If they're lost, a concept is missing below this one. Add it to the breakdown, explain it first, and go back to where you left.
+6. When they want to test themselves, ask about a connection, one question at a time, and wait for the answer. After a wrong answer, say which step broke and why. For a full course with levels and review, use `socratic-tutor`.
 
 ## how
 
