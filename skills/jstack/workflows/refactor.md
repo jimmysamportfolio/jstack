@@ -1,28 +1,27 @@
 # Refactor
 
-You own the contract. The structure changes, the behavior does not. If the cleanup reveals a bug or a missing feature, split it out and ship the structural change first.
+You own the contract. The structure changes, the behavior does not. If the cleanup reveals a bug or a missing feature, give it its own change.
 
-1. Pin current behavior first: a characterization test, snapshot or equivalence script. Type checks and lint are not a pin. When no committed test covers the behavior, commit the pin as one, oddities included. A scratch script protects nothing after you leave. The pin tests what callers observe, so it survives the reshape (`test-behavior`).
-2. Name the structure the code is missing (`model-the-domain`). The reshape must delete branches or invalid states, not add indirection.
-3. Name the target shape: the module layout, types and call graph you would build today, with no compatibility layer for the middle steps (`aim-at-the-end-state`). If it crosses a function boundary, use the design steps below.
-4. Subtract first (`subtract-before-you-add`): dead code, one-caller wrappers, redundant validators, orphan references.
-5. Move in small steps that keep the pin green (`small-checked-steps`). Script the edits (`build-the-tool`). For API reshapes, migrate every caller and delete the old API in the same wave (`migrate-then-delete`). Spot-check every rename against the files, including strings and docs.
+1. Pin current behavior first: a characterization test, snapshot or equivalence script. Type checks and lint are not a pin, except for a move or rename the compiler fully checks. When no committed test covers the behavior, commit the pin as one, oddities included. A scratch script protects nothing after you leave. The pin tests what callers observe, so it survives the reshape (`test-behavior`).
+2. For more than a move or rename, name the structure the code is missing (`model-the-domain`). It should remove branches, invalid states or layers.
+3. Name the target shape: the module layout, types and call graph you would build today. If it crosses a function boundary, use the design steps below.
+4. Subtract first (`subtract-before-you-add`): dead code, wrappers that only forward, redundant validators, orphan references.
+5. Move in small steps that keep the pin green. Script the edits when there are many. Spot-check every rename against the files, including strings and docs.
 6. Prove behavior is unchanged on the real artifact. For larger reshapes, diff old and new outputs with a script.
-7. Keep the change only if it lowers reader load somewhere (`minimize-reader-load`). Otherwise revert it.
-8. Commit in order: subtraction, reshape, cleanup. For a large reshape, make those separate PRs, with pure moves on their own. Open them with `ship`.
+7. If the result isn't easier to read (`minimize-reader-load`), say so instead of shipping it.
+8. Open the PR with `ship`. For a large reshape, the removal, the reshape, the cleanup and the pure moves are good places to cut.
 
-**Reply:** the structure that changed, the pin, the equivalence proof, the reader-load change, what shipped and what got reverted.
+**Reply:** what changed in the structure, how you know the behavior didn't, and what you left or reverted.
 
 ## Design steps
 
 <!-- skill: design-first -->
-1. Trace every system the change touches.
-2. Sketch two different shapes: types, signatures, module boundaries. Name the data shape first (`data-shape-first`), and size both to the goal (`smallest-change`). Name new things with the repo's glossary when it has one, and settle a missing word with `glossary`.
+1. If the change stays inside one function, say so and carry on. Otherwise trace every system it touches.
+2. Sketch the shape: types, signatures, module boundaries. Name the data shape first (`data-shape-first`), and size it to the goal (`smallest-change`). Sketch a second one when there is a real alternative. Name new things with the repo's glossary when it has one, and settle a missing word with `glossary`.
 3. Pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know the least.
-4. If the change would need a workaround, a special case or a second owner for the same state, redesign instead of patching (`redesign-from-scratch`).
-5. Check the pick against these jstack principles: a structure instead of one more branch (`model-the-domain`), types that reject bad states (`type-discipline`), and validation only where data crosses a system boundary (`guard-the-boundaries`).
+4. Prefer a redesign to a workaround (`redesign-from-scratch`), a structure to one more branch (`model-the-domain`), types that reject bad states (`type-discipline`), and checks only where data crosses a system boundary (`guard-the-boundaries`).
 
-When the design is contested, several shapes are valid, or one attempt would lock in the wrong one, don't sketch alone. Run a bakeoff per `../../design-first/references/bakeoff.md`: three candidates attempt it, you pick a base and graft the best of the rest. Stay in the loop while the implementation fills in, and revisit the shape if the code fights it.
+When the wrong shape would be costly to undo and you can't tell which is better, don't sketch alone. Run a bakeoff per `../../design-first/references/bakeoff.md`: a few candidates attempt it, and you pick a base and graft the best of the rest. Revisit the shape if the code fights it.
 <!-- /skill -->
 
 ## Principles for this work

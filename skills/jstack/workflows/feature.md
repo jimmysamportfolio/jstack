@@ -1,35 +1,27 @@
 # Feature
 
-You own the design. Delegate the typing, stay in the lead.
+You own the design.
 
 1. Trace the affected subsystem.
 2. Work out the shape with the design steps below. On anything a user sees, their experience beats the easier build (`experience-first`).
 3. When the work looks bigger than one readable PR, sketch the PRs in order before you write code. `ship` says what readable means. Adjust the sketch as you learn.
-4. Write the throughput check as four task-list items. Mark one `n/a: <reason>` rather than dropping it.
-   - Blocking first steps: gates that run before any fan-out.
-   - Independent workstreams: disjoint files or layers run in parallel. Shared writes go one at a time.
-   - Shared state: split the target by default (`separate-shared-state`).
-   - Smallest safe split: if one worker is best, say why.
-5. Hand the code to a subagent with file paths, the named data shape, and success criteria. Port improvements to shared code to every consumer and verify each.
-6. Verify on the surface the user sees (`prove-it-works`). Inconclusive or wrong-surface checks are not a pass. For each new test, break the behavior it covers and confirm it fails (`test-behavior`).
-7. Rebase into small ordered commits (`small-checked-steps`).
-8. If the design is contested, run `stress-test` before shipping.
-9. Open the PR, or the stack, with `ship`.
+4. Before you split the work, say what has to land first, what can run side by side, and what two workers would both write (`separate-shared-state`). One worker is often best.
+5. Write the code yourself, or hand a separate piece to a subagent. When you change shared code, check what else uses it.
+6. Verify on the surface the user sees (`prove-it-works`). If you never saw a new test fail, break what it covers once and watch it fail.
+7. If a mistake here would be costly or hard to undo, run `stress-test` before shipping.
+8. Open the PR, or the stack, with `ship`.
 
-Coupled work (one feature, one migration) goes to a single owner who fans out after the blocking phase. Fan out at the top only for slices that produce independent results.
-
-**Reply:** what you built, what you chose and why, the throughput check, open decisions. Tables for design alternatives.
+**Reply:** what the user can do now, what you chose and why, and what's still open.
 
 ## Design steps
 
 <!-- skill: design-first -->
-1. Trace every system the change touches.
-2. Sketch two different shapes: types, signatures, module boundaries. Name the data shape first (`data-shape-first`), and size both to the goal (`smallest-change`). Name new things with the repo's glossary when it has one, and settle a missing word with `glossary`.
+1. If the change stays inside one function, say so and carry on. Otherwise trace every system it touches.
+2. Sketch the shape: types, signatures, module boundaries. Name the data shape first (`data-shape-first`), and size it to the goal (`smallest-change`). Sketch a second one when there is a real alternative. Name new things with the repo's glossary when it has one, and settle a missing word with `glossary`.
 3. Pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know the least.
-4. If the change would need a workaround, a special case or a second owner for the same state, redesign instead of patching (`redesign-from-scratch`).
-5. Check the pick against these jstack principles: a structure instead of one more branch (`model-the-domain`), types that reject bad states (`type-discipline`), and validation only where data crosses a system boundary (`guard-the-boundaries`).
+4. Prefer a redesign to a workaround (`redesign-from-scratch`), a structure to one more branch (`model-the-domain`), types that reject bad states (`type-discipline`), and checks only where data crosses a system boundary (`guard-the-boundaries`).
 
-When the design is contested, several shapes are valid, or one attempt would lock in the wrong one, don't sketch alone. Run a bakeoff per `../../design-first/references/bakeoff.md`: three candidates attempt it, you pick a base and graft the best of the rest. Stay in the loop while the implementation fills in, and revisit the shape if the code fights it.
+When the wrong shape would be costly to undo and you can't tell which is better, don't sketch alone. Run a bakeoff per `../../design-first/references/bakeoff.md`: a few candidates attempt it, and you pick a base and graft the best of the rest. Revisit the shape if the code fights it.
 <!-- /skill -->
 
 ## Principles for this work
