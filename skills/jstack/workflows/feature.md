@@ -3,7 +3,7 @@
 You own the design. Delegate the typing, stay in the lead.
 
 1. Trace the affected subsystem.
-2. Run `design-first` for the shape. Name the data shape before the logic (`data-shape-first`), and when the requirement would need a workaround, a special case or a second owner for the same state, reshape the design instead of bolting it on (`redesign-from-scratch`). On anything a user sees, their experience beats the easier build (`experience-first`). When several shapes are valid, run its bakeoff.
+2. Work out the shape with the design steps below. On anything a user sees, their experience beats the easier build (`experience-first`).
 3. When the work looks bigger than one readable PR, sketch the PRs in order before you write code. `ship` says what readable means. Adjust the sketch as you learn.
 4. Write the throughput check as four task-list items. Mark one `n/a: <reason>` rather than dropping it.
    - Blocking first steps: gates that run before any fan-out.
@@ -19,6 +19,18 @@ You own the design. Delegate the typing, stay in the lead.
 Coupled work (one feature, one migration) goes to a single owner who fans out after the blocking phase. Fan out at the top only for slices that produce independent results.
 
 **Reply:** what you built, what you chose and why, the throughput check, open decisions. Tables for design alternatives.
+
+## Design steps
+
+<!-- skill: design-first -->
+1. Trace every system the change touches.
+2. Sketch two different shapes: types, signatures, module boundaries. Name the data shape first (`data-shape-first`), and size both to the goal (`smallest-change`). Name new things with the repo's glossary when it has one, and settle a missing word with `glossary`.
+3. Pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know the least.
+4. If the change would need a workaround, a special case or a second owner for the same state, redesign instead of patching (`redesign-from-scratch`).
+5. Check the pick against these jstack principles: a structure instead of one more branch (`model-the-domain`), types that reject bad states (`type-discipline`), and validation only where data crosses a system boundary (`guard-the-boundaries`).
+
+When the design is contested, several shapes are valid, or one attempt would lock in the wrong one, don't sketch alone. Run a bakeoff per `../../design-first/references/bakeoff.md`: three candidates attempt it, you pick a base and graft the best of the rest. Stay in the loop while the implementation fills in, and revisit the shape if the code fights it.
+<!-- /skill -->
 
 ## Principles for this work
 
