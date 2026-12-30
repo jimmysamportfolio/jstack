@@ -27,14 +27,13 @@ Use `gh` by default. Run every command with `-R <owner>/<repo>` when you are out
 
 ## Readable PRs
 
-A person reads the PR, so size it for one sitting. Use judgment. These are guides, not limits:
+A person reads the PR, so size it for one sitting. Judge what that means for the change:
 
 - One PR does one thing, and a reader can say what in a sentence.
-- Around 15 files or 400 lines to read, look for a split. Leave out tests, images, lockfiles, generated files and deletions when you count.
 - Good places to cut: shared parts before what uses them, moves and renames apart from behavior, one feature or screen per PR, and the switch that users see last.
 - Every PR in the stack leaves trunk working.
 - Keep it whole when a split would be harder to follow, such as a rename across many files. Say why in one line of the body.
-- A PR grows as feedback comes in. When it outgrows the guide, split it before asking for a review.
+- A PR grows as feedback comes in. When it is too much to read in one go, split it before asking for a review.
 
 ## open
 
