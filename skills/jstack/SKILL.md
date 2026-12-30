@@ -44,6 +44,7 @@ In your final report, name each principle that changed a decision and what it ch
 
 | When | Use |
 |---|---|
+| A vague goal, or before work that starts many agents, runs unattended or can't be undone | `grill` |
 | Starting any agent, or parallel workers over slices | `delegate` |
 | Code that crosses a function boundary, a contested design, or several valid shapes | `design-first` |
 | A word two people could read differently, or a change to a `GLOSSARY.md` | `glossary` |
