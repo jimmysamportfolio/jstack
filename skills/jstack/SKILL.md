@@ -44,8 +44,10 @@ In your final report, name each principle that changed a decision and what it ch
 
 | When | Use |
 |---|---|
+| A vague goal, or before work that starts many agents, runs unattended or can't be undone | `grill` |
 | Starting any agent, or parallel workers over slices | `delegate` |
 | Code that crosses a function boundary, a contested design, or several valid shapes | `design-first` |
+| A word two people could read differently, or a change to a `GLOSSARY.md` | `glossary` |
 | A bug with a cheap local test path | `test-first` |
 | Before review | `no-comments` |
 | Any prose, your reply included | `plain-writing` |
@@ -83,6 +85,8 @@ When another agent started you, these hold even where your kickoff does not repe
 ## Writing the reply
 
 Short declarative sentences. Lead with what changes for the user. Give each claim its evidence or a label: measured, inferred or guess. Never hand the user a check you could run.
+
+When you ask for a go or say work is ready, give the user the options you rejected, in the chat: the PR's `## Tradeoffs`, shortened. Name each rejected option and say why it lost. Without a PR, name the ones the user would notice.
 
 ## Workflows
 

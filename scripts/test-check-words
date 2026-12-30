@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Run skills/glossary/scripts/check-words on throwaway repos."""
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parent.parent / "skills/glossary/scripts/check-words"
+WORDS = """# Words
+
+**Copy**: one agent's own running version of a system. (Approved 2026-12-30)
+Not: sandbox, test environment
+Not in prose: instance
+
+**Save**: a system frozen while it ran. (Proposed)
+Not: snapshot
+"""
+
+
+class Repo(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.git("init", "-q")
+        self.write("GLOSSARY.md", WORDS)
+        self.write("old.rs", "struct SandboxPool;\n")
+        self.commit()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def git(self, *args):
+        subprocess.run(["git", "-C", self.root, "-c", "user.name=t", "-c", "user.email=t@t", *args], check=True, capture_output=True)
+
+    def write(self, name, text):
+        (self.root / name).write_text(text)
+
+    def commit(self):
+        self.git("add", "-A")
+        self.git("commit", "-qm", "x")
+
+    def check(self, *flags):
+        out = subprocess.run([SCRIPT, *flags, self.root], capture_output=True, text=True)
+        self.assertEqual(out.stderr, "")
+        return out.returncode, out.stdout
+
+    def test_new_names_with_a_ruled_out_word_fail(self):
+        for name, line, found in [("a.rs", "pub fn start_sandboxes() {}", "start_sandboxes"), ("a.go", "func (c *Host) NewSandbox() {}", "NewSandbox"),
+                                  ("a.ts", "const sandboxId = 1", "sandboxId"), ("a.py", "class TestEnvironment:", "TestEnvironment"),
+                                  ("a.sql", "create table sandboxes (id text);", "sandboxes")]:
+            self.write(name, line + "\n")
+            code, out = self.check()
+            self.assertEqual(code, 1, line)
+            self.assertIn(f'{name}:1 {found} uses "', out)
+            self.assertIn("GLOSSARY.md calls that Copy.", out)
+            (self.root / name).unlink()
+
+    def test_strings_comments_uses_and_unapproved_words_pass(self):
+        self.write("a.ts", 'const url = "https://sandbox.stripe.com"\n// const sandbox = 1\nstripe.sandbox.open()\n')
+        self.write("b.rs", "struct Snapshot;\nlet instance = 1;\nlet testing = environment();\n")
+        self.assertEqual(self.check(), (0, ""))
+
+    def test_old_code_passes_until_somebody_adds_to_it(self):
+        self.assertEqual(self.check()[0], 0)
+        self.assertEqual(self.check("--all")[0], 1)
+        self.write("old.rs", "struct SandboxPool;\nstruct SandboxList;\n")
+        self.assertEqual(self.check()[1].count("uses"), 1)
+
+    def test_a_long_or_unmarked_entry_fails(self):
+        self.write("GLOSSARY.md", "**Copy**: One. Two. Three. (Approved 2026-12-30)\n\n**Save**: a frozen system.\n")
+        self.assertEqual(self.check(), (1, "Copy: say what it is in one or two sentences\n"
+                                           "Save: add (Approved <date>) once the user approves it, or (Proposed)\n"))
+
+    def test_words_can_live_in_the_readme(self):
+        (self.root / "GLOSSARY.md").unlink()
+        self.write("README.md", "# x\n\n## Words\n\n" + WORDS.split("\n\n", 1)[1] + "\n## Run\n\n**Note**: not a word.\n")
+        self.write("a.rs", "struct Sandbox;\n")
+        self.assertIn("README.md calls that Copy.", self.check()[1])
+        self.assertEqual(self.check("--print")[1].splitlines(), [
+            "Copy: one agent's own running version of a system. (Approved 2026-12-30) Not: sandbox, test environment.",
+            "Save: a system frozen while it ran. (Proposed)"])
+
+    def test_no_glossary_and_no_commits_yet(self):
+        (self.root / "GLOSSARY.md").unlink()
+        self.write("a.rs", "struct Sandbox;\n")
+        self.assertEqual(self.check(), (0, ""))
+        with tempfile.TemporaryDirectory() as empty:
+            subprocess.run(["git", "-C", empty, "init", "-q"], check=True)
+            Path(empty, "GLOSSARY.md").write_text(WORDS)
+            Path(empty, "a.rs").write_text("struct Sandbox;\n")
+            self.assertEqual(subprocess.run([SCRIPT, empty], capture_output=True).returncode, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
