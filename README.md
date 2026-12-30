@@ -9,7 +9,7 @@ jstack is my version of [pstack](https://github.com/cursor/plugins/tree/main/pst
 | Skill | When |
 |---|---|
 | `grill` | Before big work: agree on what you get, what it costs and the decisions only you can make. |
-| `explain` | Understanding code: how it works, why it is that way, or a plain lesson. |
+| `explain` | Understanding: a big topic broken down into concepts and how they connect, how code works, or why it is that way. |
 | `catchup` | Coming back: this chat, across chats, resuming an agent, a plain restatement, or everything in flight. |
 | `stress-test` | Before it ships: adversaries try to break it, the one fact it is safe because of gets proven, and a model checker proves races and invariants. |
 | `ship` | Getting it merged: open the PR, drive reviews and CI, land a verified stack. |
