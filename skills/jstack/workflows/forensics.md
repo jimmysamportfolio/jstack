@@ -8,11 +8,11 @@ You own the diagnosis, not a fix. Two cases.
 
 **Captured artifact.** The capture exists. Read it, don't re-run it.
 1. Identify the format and load it with the right tool.
-2. Turn it into something you can query, such as sqlite with one row per sample or node, before you read.
+2. If it's too big to read, make it something you can query, such as sqlite with one row per sample or node.
 3. If you have a before and after pair, diff them to confirm. Otherwise call the finding the strongest hypothesis the artifact supports.
 
 **Both.**
-- Reduce the artifact to the smoking gun: the hot function, the retainer chain from leaked object to root, the thread stuck and its wait reason. Parse large artifacts in a subagent.
+- Reduce the artifact to the smoking gun: the hot function, the retainer chain from leaked object to root, the thread stuck and its wait reason.
 - Map it to source: file, symbol, line. A frame with no source mapping is not a diagnosis yet.
 - Hand off to `bug-fix` or `perf` once the cause is known.
 

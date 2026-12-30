@@ -1,1 +1,1 @@
-Writing the same instruction a second time? Replace it with something that fails when broken: a type, a lint, a runtime check or a script. If it needs judgment, make it prominent and add an example of the failure. `learn` runs this end to end.
+Writing the same instruction a second time? Replace it with something that fails when broken: a type, a lint, a runtime check or a script. If it needs judgment, give the reason and an example, not a louder rule. `learn` runs this end to end.
