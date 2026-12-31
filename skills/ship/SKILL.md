@@ -62,6 +62,7 @@ A person reads the PR, so size it for one sitting. Judge what that means for the
 4. Read the PR back to confirm it shows merged into trunk. A queued or auto-merge request is not a merge. If it leaves the queue, find out why before you change anything.
 5. After each merge, retarget the next PR in the stack to trunk, move its patch onto the merge result, push it as in drive step 2, and drive it to merge-ready again.
 6. When a merge rides a release train or deploy step a person presses, say which one and give the link when it is ready. Merging never covers that press.
+7. When the work's last PR merges or closes, close it out. Remove its worktree and branches, local and remote, once nothing is uncommitted or unpushed. Stop what you started: servers, stacks, watches. Move its scratch files to the trash: screenshots, recordings, logs, dumps, clones. You know what each file was for, so you decide. Plans, decisions, reports and data files stay, with whatever they link to. Say in one line what went.
 
 ## careful
 
@@ -70,7 +71,7 @@ ship, plus an independent verdict before each merge.
 1. Each PR needs a verdict from an agent that did not write it: it ran the change the way a user would, parent against head, and posted PASS, PASS+NOTES or FAIL. Green CI and a bot approval are not verdicts.
 2. Land only the verified run starting at the bottom. Walk up from the lowest unmerged PR and stop at the first one without a passing verdict.
 3. Before trusting an older verdict, compare `git patch-id` at the verdict's head with the current head. If the patch changed beyond tests, docs or lint config, verify again.
-4. Merge as in ship, steps 3 to 6. Leave the stack alone while it lands.
+4. Merge as in ship, steps 3 to 7. Leave the stack alone while it lands.
 5. Stop at the top of the verified run. Extending it needs new verdicts.
 
 ## Cedar repos
