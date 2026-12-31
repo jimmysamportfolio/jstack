@@ -73,6 +73,6 @@ A row parked on the user keeps what it waits on in its state ("waits on the user
 
 ## Close out
 
-- When a PR merges or closes, remove its worktree if nothing is uncommitted and every commit is pushed. Otherwise ask.
+- When a worker's PR merges or closes, close it out as in `ship`'s step 7. Ask before removing anything uncommitted or unpushed.
 - Top-level child threads started before this rule finish as they are. They report with `t3_thread_send`, so give each a stall timer. Settle each one when its PR lands.
 - When the feature ships, settle the orchestrator.
