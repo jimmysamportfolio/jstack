@@ -38,10 +38,11 @@ A person reads the PR, so size it for one sitting. Judge what that means for the
 ## open
 
 1. Work in a worktree off trunk. Leave unrelated changes out, and order the commits the way a reviewer would read them.
-2. Run `no-comments` over the diff.
-3. Title `type(scope): subject`, naming a real symbol when one carries the change. Follow the repo's own title rule when it has one.
-4. Body: a briefing that a reviewer reads in a minute, written through `plain-writing`. Use what helps of `## Why`, `## What changed`, `## Scope`, `## Blast radius` and `## Verification`, or none when it's short. Rejected options a reviewer would ask about go under `## Tradeoffs`. Link long logs and tables instead of pasting them. When the PR is part of a stack or hard to enter, open the body with its place ("3 of 9") and the files to read first.
-5. Stack only what builds on another PR. Open a PR ready for review, and keep it a draft only while something it needs isn't final.
+2. Review your own diff with `references/self-review.md` before you open, and again before each later push. It lists the misses review bots and reviewers keep finding.
+3. Run `no-comments` over the diff.
+4. Title `type(scope): subject`, naming a real symbol when one carries the change. Follow the repo's own title rule when it has one.
+5. Body: a briefing that a reviewer reads in a minute, written through `plain-writing`. Use what helps of `## Why`, `## What changed`, `## Scope`, `## Blast radius` and `## Verification`, or none when it's short. Rejected options a reviewer would ask about go under `## Tradeoffs`. Link long logs and tables instead of pasting them. When the PR is part of a stack or hard to enter, open the body with its place ("3 of 9") and the files to read first. After each push, reread the body against the head and fix any line that stopped being true.
+6. Stack only what builds on another PR. Open a PR ready for review, and keep it a draft only while something it needs isn't final.
 
 ## drive
 

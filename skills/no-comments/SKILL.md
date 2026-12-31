@@ -6,9 +6,9 @@ user-invocable: false
 
 # No comments
 
-Scope: the caller's files, or the diff against the base branch including the working tree.
+Scope: the caller's files, or the diff against the base branch including the working tree. Add the comments outside the diff that sit in a function you changed or name a symbol you renamed, removed or changed: a behavior change can make them false.
 
-Go over the scope once yourself, for comments only. You wrote many of them, so expect to want to keep too many. Ask one thing of each: does it tell the reader something the code can't? A dependency's quirk does, and so do a public API's contract, a license, a formatter directive, the link that explains a constraint, or what a code or a time means. Delete the ones that repeat the code or argue for it. When you can't tell, delete.
+Go over the scope once yourself, for comments only. You wrote many of them, so expect to want to keep too many. Ask one thing of each: does it tell the reader something the code can't? A dependency's quirk does, and so do a public API's contract, a license, a formatter directive, the link that explains a constraint, or what a code or a time means. Delete the ones that repeat the code or argue for it. When you can't tell and the comment guards something (a cap, a lock, an idempotency key, an error swallowed on purpose, a tenant or auth boundary, a contract with another repo, a header the repo's rules require), keep it. Otherwise delete. Every comment you keep or rewrite must be true of the code as it now is, so check its claim against the line it describes.
 
 Two kinds need more than a yes or no:
 
