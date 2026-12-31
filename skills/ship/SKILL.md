@@ -62,7 +62,7 @@ A person reads the PR, so size it for one sitting. Judge what that means for the
 4. Read the PR back to confirm it shows merged into trunk. A queued or auto-merge request is not a merge. If it leaves the queue, find out why before you change anything.
 5. After each merge, retarget the next PR in the stack to trunk, move its patch onto the merge result, push it as in drive step 2, and drive it to merge-ready again.
 6. When a merge rides a release train or deploy step a person presses, say which one and give the link when it is ready. Merging never covers that press.
-7. When the work's last PR merges or closes, close it out. Remove its worktree and branches, local and remote, once nothing is uncommitted or unpushed. Stop what you started: servers, stacks, watches. Move its scratch files to the trash: screenshots, recordings, logs, dumps, clones. You know what each file was for, so you decide. Plans, decisions, reports and data files stay, with whatever they link to. Say in one line what went.
+7. When the work's last PR merges or closes, close it out. Stop what you started: servers, stacks, watches. Sort the work's files, the worktree's ignored ones included (`git status --ignored`), because removing a worktree deletes ignored files too. Move scratch files to the trash: screenshots, recordings, logs, dumps, clones. Move plans, decisions, reports and data files, with whatever they link to, to where the work keeps its notes. You know what each file was for, so you decide. Then remove the worktree and its branches, local and remote, once nothing is uncommitted or unpushed. Say in one line what went.
 
 ## careful
 
