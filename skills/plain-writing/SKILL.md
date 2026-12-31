@@ -16,6 +16,7 @@ They are what usually gets in the way of a clear sentence. When one makes a sent
 - Use the short word: "use", not "utilize" or "leverage".
 - Write the real symbol, file, flag or command, not a description of it.
 - Be specific: not "schema changes can cause issues" but "a column rename fails the build". Give the mechanism or the number.
+- Check a claim before you write it. An absolute ("never", "every"), a number or a "verified" needs the line or the run behind it. Cut a hedge only once you've checked what it hedged.
 - One idea per sentence. Split one the reader has to reread, and vary the length.
 - Active voice. Name who does what.
 - Write instructions as commands, with the condition before the step.
