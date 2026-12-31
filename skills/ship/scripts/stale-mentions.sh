@@ -10,14 +10,15 @@ trap 'rm -rf "$tmp"' EXIT
 def='(function|class|const|let|type|interface|enum|def)[[:space:]]+'
 
 {
-  git diff --name-status -M "$merge_base" HEAD | awk '$1 ~ /^(D|R)/ {print $2}' |
+  git diff --name-status -M "$merge_base" HEAD | awk -F'\t' '$1 ~ /^(D|R)/ {print $2}' |
     sed -E 's#.*/##; s#\.[^.]+$##'
   git diff -U0 "$merge_base" HEAD | grep -E '^-[^-]' |
     sed -nE "s/^-(export[[:space:]]+)?(default[[:space:]]+)?(async[[:space:]]+)?${def}([A-Za-z_][A-Za-z0-9_]{3,}).*/\\5/p" || true
-} | grep -vxE 'index|main|utils|types|test|spec|README|helpers|constants' | sort -u > "$tmp/removed"
+} | { grep -vxE 'index|main|utils|types|test|spec|README|helpers|constants' || true; } | sort -u > "$tmp/removed"
 
-git grep -hoE "${def}[A-Za-z_][A-Za-z0-9_]{3,}" HEAD -- . 2>/dev/null |
-  sed -E "s/^${def}//" | sort -u > "$tmp/defined" || true
+top='(export[[:space:]]+)?(default[[:space:]]+)?(async[[:space:]]+)?'
+git grep -hoE "^${top}${def}[A-Za-z_][A-Za-z0-9_]{3,}" HEAD -- . 2>/dev/null |
+  sed -E "s/^${top}${def}//" | sort -u > "$tmp/defined" || true
 comm -23 "$tmp/removed" "$tmp/defined" > "$tmp/gone"
 
 if [ ! -s "$tmp/gone" ]; then
